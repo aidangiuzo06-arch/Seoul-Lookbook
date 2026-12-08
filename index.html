@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEOUL FIRE BBQ (불맛) - 頂級韓式炭火燒肉專賣店</title>
+  <title>SEOUL FIRE 불맛 — 頂級韓式炭火燒肉割烹</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            charcoal: '#121212',
-            card: '#1E1E1E',
-            ember: '#E63946',
-            grill: '#F77F00',
-            gold: '#D4AF37',
+            obsidian: '#09090B',
+            surface: '#111114',
+            elevated: '#18181C',
+            champagne: '#E2C275',
+            goldMuted: '#9E8243',
+            crimson: '#991B1B',
           },
           fontFamily: {
-            display: ['Cinzel', 'Noto Sans TC', 'serif'],
+            serifEn: ['Cormorant Garamond', 'serif'],
+            serifTc: ['Noto Serif TC', 'serif'],
             sans: ['Noto Sans TC', 'sans-serif'],
             kr: ['Noto Sans KR', 'sans-serif'],
           }
@@ -29,330 +31,408 @@
     }
   </script>
   <style>
-    body { background-color: #121212; color: #F8F9FA; }
-    .glass-nav { background: rgba(18, 18, 18, 0.88); backdrop-filter: blur(14px); }
-    .card-hover { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-    .card-hover:hover { transform: translateY(-5px); border-color: #D4AF37; box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.18); }
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      letter-spacing: 0.03em;
+    }
+    .glass-header {
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5E3B3 0%, #D4AF37 50%, #9E8243 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(24, 24, 28, 0.7) 0%, rgba(17, 17, 20, 0.95) 100%);
+      border: 1px solid rgba(226, 194, 117, 0.14);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .luxury-card:hover {
+      border-color: rgba(226, 194, 117, 0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(226, 194, 117, 0.12);
+    }
+    .hairline-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 194, 117, 0.35), transparent);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9E8243; }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-ember selection:text-white">
+<body class="font-sans font-light antialiased selection:bg-champagne selection:text-obsidian">
 
-  <!-- NAVBAR -->
-  <nav class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="text-ember text-2xl">🔥</span>
+  <!-- TOP NAVIGATION -->
+  <nav class="fixed top-0 inset-x-0 z-40 glass-header border-b border-champagne/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-9 h-9 rounded-full border border-champagne/40 flex items-center justify-center text-champagne font-serifEn italic text-lg group-hover:border-champagne transition">
+          S
+        </div>
         <div>
-          <span class="font-display font-bold text-lg tracking-wider text-white">SEOUL FIRE</span>
-          <span class="font-kr text-xs text-gold ml-1">불맛</span>
+          <div class="flex items-baseline gap-2">
+            <span class="font-serifEn text-xl tracking-[0.22em] text-white font-semibold">SEOUL FIRE</span>
+            <span class="font-kr text-xs text-champagne/80 tracking-widest">불맛</span>
+          </div>
+          <p class="text-[10px] text-zinc-500 tracking-[0.28em] uppercase">Fine Korean Charcoal Dining</p>
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
-        <a href="#craft" class="hover:text-gold transition">職人堅持</a>
-        <a href="#recommender" class="hover:text-gold transition">智能點餐推薦</a>
-        <a href="#menu" class="hover:text-gold transition">精選菜單</a>
-        <a href="#ssam" class="hover:text-gold transition">包肉指南</a>
-        <a href="#walkin" class="hover:text-gold transition">現場候位須知</a>
+      <div class="hidden lg:flex items-center gap-9 text-xs tracking-[0.2em] text-zinc-400">
+        <a href="#craft" class="hover:text-champagne transition duration-300">職人美學</a>
+        <a href="#recommender" class="hover:text-champagne transition duration-300">侍肉師配餐</a>
+        <a href="#menu" class="hover:text-champagne transition duration-300">珍饌菜單</a>
+        <a href="#ssam" class="hover:text-champagne transition duration-300">食藝指南</a>
+        <a href="#walkin" class="hover:text-champagne transition duration-300">現場候位規範</a>
       </div>
 
-      <button onclick="toggleDrawer()" class="relative flex items-center gap-2 bg-card hover:bg-white/10 border border-gold/50 px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
-        <span>🧾 預算與點餐清單</span>
-        <span id="cart-badge" class="bg-ember text-white text-xs font-bold px-2 py-0.5 rounded-full transition-transform">0</span>
+      <button onclick="toggleDrawer()" class="flex items-center gap-3 bg-surface hover:bg-elevated border border-champagne/35 hover:border-champagne px-5 py-2.5 rounded-none text-xs tracking-[0.15em] text-champagne transition duration-300">
+        <span>預選點餐清單</span>
+        <span id="cart-badge" class="bg-champagne text-obsidian font-semibold px-2 py-0.5 text-[11px] transition-transform">0</span>
       </button>
     </div>
   </nav>
 
-  <!-- HERO BANNER -->
-  <header class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+  <!-- HERO SECTION -->
+  <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1920&q=80" alt="Korean BBQ" class="w-full h-full object-cover opacity-45 scale-105" />
-      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/65 to-black/40"></div>
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2000&q=85" alt="Luxury Korean Wagyu BBQ" class="w-full h-full object-cover opacity-35 scale-105" />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(226,194,117,0.08)_0%,transparent_65%)]"></div>
     </div>
 
-    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold/30 text-gold text-xs tracking-[0.2em] mb-5">
-        <span class="font-kr">정통 한국 숯불구이</span>
-        <span>•</span>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-3 px-5 py-2 border border-champagne/30 bg-obsidian/60 backdrop-blur-md text-champagne text-[11px] tracking-[0.3em] mb-8 uppercase">
+        <span>Seoul • Taichung</span>
+        <span class="text-champagne/40">|</span>
         <span>全時段僅供現場候位</span>
       </div>
-      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6">
-        極致炭火美學 <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-ember via-grill to-gold">首爾頂級燒肉饗宴</span>
+
+      <h1 class="font-serifTc text-4xl sm:text-6xl md:text-7xl font-semibold text-white leading-[1.2] mb-6 tracking-wider">
+        炭火與和牛的<br>
+        <span class="gold-gradient-text">極致私廚美學</span>
       </h1>
-      <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
-        嚴選日本 A5 和牛、14 日低溫熟成豬五花與直送炭烤海鮮，以天然備長炭高溫鎖住肉汁。本店採全現場抽號候位制，不開放提前預約，把最新鮮的炭火美味留給現場每一位饕客。
+
+      <p class="font-serifEn italic text-champagne/80 text-lg sm:text-xl tracking-[0.15em] mb-6">
+        The Art of Korean Binchotan &amp; Aged Wagyu
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#walkin" class="w-full sm:w-auto px-8 py-3.5 bg-ember hover:bg-red-600 text-white font-semibold rounded-full shadow-lg shadow-ember/30 transition">
-          查看現場候位規則
+
+      <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mb-12 leading-loose font-light">
+        嚴選日本 A5 宮崎和牛與 14 日低溫濕式熟成肉品，以紀州備長炭精準控溫炙烤。<br class="hidden sm:inline">
+        全館不開放提前訂位，僅為親臨現場的賓客獻上最新鮮的炭香饗宴。
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+        <a href="#menu" class="w-full sm:w-auto px-9 py-4 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.25em] uppercase transition duration-300">
+          鑑賞本季菜單
         </a>
-        <a href="#recommender" class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-full border border-gold/40 backdrop-blur transition">
-          ✨ 今天烤什麼？智能配餐
+        <a href="#walkin" class="w-full sm:w-auto px-9 py-4 bg-transparent hover:bg-white/5 text-champagne border border-champagne/40 hover:border-champagne text-xs tracking-[0.25em] uppercase transition duration-300">
+          現場候位須知
         </a>
       </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 text-[10px] tracking-[0.3em] uppercase">
+      <span>Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-champagne/60 to-transparent"></div>
     </div>
   </header>
 
-  <!-- CRAFT & PHILOSOPHY -->
-  <section id="craft" class="py-16 border-b border-white/10 bg-black/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- CRAFTSMANSHIP & PHILOSOPHY -->
+  <section id="craft" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Our Philosophy</span>
+        <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-wider">三道極致工藝的堅持</h2>
+        <div class="hairline-divider w-32 mx-auto mt-6"></div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-card/80 p-6 rounded-2xl border border-white/10">
-          <span class="text-gold text-2xl mb-3 block">🥩</span>
-          <h3 class="font-bold text-lg text-white mb-2">14 日濕式低溫熟成</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">精準控溫於 0–2°C 進行 14 天熟成，讓天然酵素軟化肉質纖維，釋放濃郁堅果與奶油香氣。</p>
+        <div class="luxury-card p-8 sm:p-10">
+          <div class="font-serifEn text-champagne/70 text-sm tracking-[0.25em] mb-4">01 / DRY &amp; WET AGING</div>
+          <h3 class="font-serifTc text-xl font-semibold text-white mb-3">14 日恆溫熟成工藝</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed font-light">
+            於 0.5°C 恆溫熟成室靜置 14 天，讓天然蛋白酶細膩軟化肌理纖維，凝聚出如絲絨般的油花與濃郁堅果脂香。
+          </p>
         </div>
-        <div class="bg-card/80 p-6 rounded-2xl border border-white/10">
-          <span class="text-ember text-2xl mb-3 block">🔥</span>
-          <h3 class="font-bold text-lg text-white mb-2">嚴選天然備長炭火</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">高溫穩定且無煙雜味，遠紅外線穿透力瞬間鎖住肉汁，賦予表皮誘人的焦脆炭香（불맛）。</p>
+
+        <div class="luxury-card p-8 sm:p-10">
+          <div class="font-serifEn text-champagne/70 text-sm tracking-[0.25em] mb-4">02 / KISHU BINCHOTAN</div>
+          <h3 class="font-serifTc text-xl font-semibold text-white mb-3">紀州備長炭高溫鎖汁</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed font-light">
+            選用純淨無煙的頂級備長炭，釋放穩定遠紅外線穿透肉芯，外層微焦酥脆、內裡保有豐盈琥珀色肉汁。
+          </p>
         </div>
-        <div class="bg-card/80 p-6 rounded-2xl border border-white/10">
-          <span class="text-grill text-2xl mb-3 block">🥬</span>
-          <h3 class="font-bold text-lg text-white mb-2">12 款手作小菜無限續</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">每日新鮮醃製陳年泡菜、紫蘇葉、柚香蘿蔔與秘製包肉醬（Ssamjang），免費無限量供應。</p>
+
+        <div class="luxury-card p-8 sm:p-10">
+          <div class="font-serifEn text-champagne/70 text-sm tracking-[0.25em] mb-4">03 / ARTISAN BANCHAN</div>
+          <h3 class="font-serifTc text-xl font-semibold text-white mb-3">十二道手作宮廷小菜</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed font-light">
+            每日清晨現製陳年發酵泡菜、有機芝麻葉、柚香冰釀蘿蔔與秘製核桃包肉醬，隨席無限量尊榮續加。
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SMART MEAL RECOMMENDER ("今天烤什麼？") -->
-  <section id="recommender" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-gradient-to-br from-card via-card to-black border border-gold/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+  <!-- SOMMELIER / MEAT MASTER RECOMMENDER -->
+  <section id="recommender" class="py-16 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="luxury-card p-8 sm:p-12 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-72 h-72 bg-champagne/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
         <div>
-          <span class="text-gold text-xs font-bold uppercase tracking-widest">AI 侍肉師推薦 • Smart Pairing</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">今天烤什麼？一鍵智能配餐</h2>
-          <p class="text-gray-400 text-sm mt-1">候位時先選好餐點清單，入座後即可快速點餐免等待</p>
+          <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Bespoke Pairing</span>
+          <h2 class="font-serifTc text-2xl sm:text-3xl font-semibold text-white mt-1 tracking-wider">侍肉師專屬配餐建議</h2>
+          <p class="text-zinc-400 text-sm mt-2 font-light">候位期間預先挑選心儀組合，入座後出示清單即可由專人立即為您開烤</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <select id="rec-people" class="bg-charcoal border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-            <option value="2">👥 2 人浪漫約會</option>
-            <option value="4" selected>👥 4 人好友聚餐</option>
-            <option value="6">👥 6 人豪華派對</option>
+          <select id="rec-people" class="bg-obsidian border border-champagne/30 px-4 py-3 text-xs tracking-wider text-zinc-200 focus:outline-none focus:border-champagne">
+            <option value="2">2 位貴賓 • 雙人私饗</option>
+            <option value="4" selected>4 位貴賓 • 雅集盛宴</option>
+            <option value="6">6 位貴賓 • 尊榮歡聚</option>
           </select>
 
-          <select id="rec-style" class="bg-charcoal border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-            <option value="balanced">🔥 經典牛豬海陸全享</option>
-            <option value="beef">🥩 頂級和牛老饕首選</option>
-            <option value="spicy">🌶️ 韓式香辣微醺派對</option>
+          <select id="rec-style" class="bg-obsidian border border-champagne/30 px-4 py-3 text-xs tracking-wider text-zinc-200 focus:outline-none focus:border-champagne">
+            <option value="balanced">海陸和牛經典全席</option>
+            <option value="beef">日本 A5 和牛極致鑑賞</option>
+            <option value="spicy">首爾辛香微醺夜宴</option>
           </select>
 
-          <button onclick="generateRecommendation()" class="px-5 py-2.5 bg-gold hover:bg-yellow-500 text-charcoal font-bold rounded-xl text-sm transition">
-            產生推薦組合
+          <button onclick="generateRecommendation()" class="px-6 py-3 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.2em] uppercase transition">
+            生成專屬菜單
           </button>
         </div>
       </div>
 
-      <div id="rec-result" class="bg-charcoal/90 border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div id="rec-items-list" class="text-sm text-gray-300 space-y-1"></div>
-        <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
+      <div id="rec-result" class="bg-obsidian/90 border border-white/10 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div id="rec-items-list" class="text-sm text-zinc-300 space-y-2"></div>
+        <div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 border-white/10 pt-4 md:pt-0">
           <div class="text-right">
-            <span class="text-xs text-gray-400 block">組合預估小計</span>
-            <span id="rec-total" class="text-lg font-bold text-gold">NT$0</span>
+            <span class="text-[11px] text-zinc-500 tracking-widest uppercase block">預估餐點小計</span>
+            <span id="rec-total" class="font-serifEn text-2xl font-semibold text-champagne">NT$0</span>
           </div>
-          <button onclick="applyRecommendation()" class="px-5 py-2.5 bg-ember hover:bg-red-600 text-white font-semibold rounded-xl text-sm transition whitespace-nowrap">
-            + 全部加入清單
+          <button onclick="applyRecommendation()" class="px-6 py-3 border border-champagne text-champagne hover:bg-champagne hover:text-obsidian text-xs tracking-[0.2em] uppercase transition whitespace-nowrap">
+            納入點餐清單
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE MENU -->
-  <section id="menu" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12">
-      <span class="text-gold text-xs font-bold uppercase tracking-widest">메뉴 • Premium Menu</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">招牌燒肉與海陸珍饌</h2>
-      <p class="text-gray-400 mt-2 text-sm">每道料理皆附主廚建議熟度與最佳沾醬搭配，點擊即可加入點餐清單</p>
+  <!-- INTERACTIVE LUXURY MENU -->
+  <section id="menu" class="py-24 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Seasonal Menu</span>
+      <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-wider">本季珍饌與熟成肉品</h2>
+      <div class="hairline-divider w-32 mx-auto mt-6"></div>
     </div>
 
-    <!-- Filter Buttons -->
-    <div id="category-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-      <button onclick="filterMenu('all')" class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-ember text-white transition" data-cat="all">全部餐點</button>
-      <button onclick="filterMenu('beef')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="beef">頂級和牛/牛肉</button>
-      <button onclick="filterMenu('pork')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="pork">熟成豬肉</button>
-      <button onclick="filterMenu('seafood')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="seafood">炭烤海鮮</button>
-      <button onclick="filterMenu('combo')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="combo">豪華套餐</button>
-      <button onclick="filterMenu('side')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="side">鍋物與主食</button>
-      <button onclick="filterMenu('drink')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="drink">燒酒與特調</button>
+    <!-- Category Tabs -->
+    <div id="category-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-14">
+      <button onclick="filterMenu('all')" class="filter-btn active px-5 py-2.5 text-xs tracking-[0.18em] bg-champagne text-obsidian font-medium transition" data-cat="all">全部珍饌</button>
+      <button onclick="filterMenu('beef')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="beef">日本和牛 / 頂級牛</button>
+      <button onclick="filterMenu('pork')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="pork">熟成豚肉</button>
+      <button onclick="filterMenu('seafood')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="seafood">活體炭烤海鮮</button>
+      <button onclick="filterMenu('combo')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="combo">主廚精選套餐</button>
+      <button onclick="filterMenu('side')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="side">御膳鍋物與主食</button>
+      <button onclick="filterMenu('drink')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="drink">特調與韓國名酒</button>
     </div>
 
     <!-- Menu Grid -->
-    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
   </section>
 
-  <!-- SSAM GUIDE (4 STEPS) -->
-  <section id="ssam" class="py-20 bg-card/50 border-y border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <span class="text-gold text-xs font-bold uppercase tracking-widest">쌈 문화 • 飲食文化指南</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">道地韓式包肉（Ssam）四步驟</h2>
-        <p class="text-gray-400 mt-2 text-sm">掌握黃金比例層次，吃出宛如置身首爾清潭洞的道地口感</p>
+  <!-- SSAM CULINARY GUIDE -->
+  <section id="ssam" class="py-24 bg-surface border-y border-champagne/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Culinary Etiquette</span>
+        <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-wider">韓式包肉食藝四重奏</h2>
+        <p class="text-zinc-400 text-sm mt-3 font-light">承襲首爾清潭洞宮廷食法，讓炭香、油脂與草本清香在味蕾達到完美平衡</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-card p-6 rounded-2xl border border-white/10">
-          <div class="w-10 h-10 rounded-full bg-ember/20 text-ember font-bold flex items-center justify-center mb-4">01</div>
-          <h3 class="font-bold text-lg text-white mb-2">挑選新鮮生菜與芝麻葉</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">將鮮脆美生菜平放於掌心，疊上一片帶有獨特草本香氣的韓式芝麻葉（Kkaennip）作為基底。</p>
+        <div class="bg-obsidian/80 p-7 border border-white/10">
+          <span class="font-serifEn italic text-2xl text-champagne block mb-4">Step I</span>
+          <h3 class="font-serifTc text-lg font-semibold text-white mb-2.5">鋪陳鮮葉與紫蘇</h3>
+          <p class="text-zinc-400 text-xs leading-loose font-light">取一片冰鎮脆口的水耕生菜，疊上香氣馥郁的韓國有機芝麻葉（Kkaennip），作為溫潤基底。</p>
         </div>
-        <div class="bg-card p-6 rounded-2xl border border-white/10">
-          <div class="w-10 h-10 rounded-full bg-grill/20 text-grill font-bold flex items-center justify-center mb-4">02</div>
-          <h3 class="font-bold text-lg text-white mb-2">放上烤肉、蒜片與泡菜</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">夾取滋滋作響、肉汁飽滿的烤肉，搭配烤至金黃微甜的蒜片與酸香開胃的陳年泡菜。</p>
+        <div class="bg-obsidian/80 p-7 border border-white/10">
+          <span class="font-serifEn italic text-2xl text-champagne block mb-4">Step II</span>
+          <h3 class="font-serifTc text-lg font-semibold text-white mb-2.5">佐以金黃蒜片與泡菜</h3>
+          <p class="text-zinc-400 text-xs leading-loose font-light">夾入侍肉師剛離火的炙烤和牛，搭配炭火慢烘至綿密香甜的蒜片與陳年發酵泡菜。</p>
         </div>
-        <div class="bg-card p-6 rounded-2xl border border-white/10">
-          <div class="w-10 h-10 rounded-full bg-gold/20 text-gold font-bold flex items-center justify-center mb-4">03</div>
-          <h3 class="font-bold text-lg text-white mb-2">抹上靈魂包肉醬 Ssamjang</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">適量點綴融合豆瓣醬與辣醬的 Ssamjang 包肉醬，或沾取香麻油鹽，平衡油脂並提升層次。</p>
+        <div class="bg-obsidian/80 p-7 border border-white/10">
+          <span class="font-serifEn italic text-2xl text-champagne block mb-4">Step III</span>
+          <h3 class="font-serifTc text-lg font-semibold text-white mb-2.5">點綴秘製核桃包肉醬</h3>
+          <p class="text-zinc-400 text-xs leading-loose font-light">輕抹主廚以熟成大醬與堅果特調的 Ssamjang 醬，或沾取冷壓初榨麻油海鹽提鮮。</p>
         </div>
-        <div class="bg-card p-6 rounded-2xl border border-white/10">
-          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center mb-4">04</div>
-          <h3 class="font-bold text-lg text-white mb-2">整口包起一次享受</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">將蔬菜緊緊捲起後一口送入嘴中，讓炭香、肉汁、醬香與爽脆蔬菜在口中完美交融。</p>
+        <div class="bg-obsidian/80 p-7 border border-white/10">
+          <span class="font-serifEn italic text-2xl text-champagne block mb-4">Step IV</span>
+          <h3 class="font-serifTc text-lg font-semibold text-white mb-2.5">完整包裹一口品鑑</h3>
+          <p class="text-zinc-400 text-xs leading-loose font-light">將葉片完整收攏後一口品嚐，感受肉汁迸發與清新草本交織的立體層次。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- WALK-IN ONLY POLICY & SPACE SECTION (NO RESERVATION) -->
-  <section id="walkin" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <!-- Info / Space -->
-      <div>
-        <span class="text-gold text-xs font-bold uppercase tracking-widest">공간 및 이용안내 • 用餐環境與理念</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">沉穩奢華空間，全程專人桌邊代烤</h2>
-        <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
-          靈感源自首爾江南頂級燒肉會所，配置高效下吸式排煙系統與專業侍肉師桌邊代烤服務，讓您優雅享受最佳熟度的極致美味。
+  <!-- WALK-IN ONLY POLICY & DINING SPACE -->
+  <section id="walkin" class="py-24 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left: Space Gallery -->
+      <div class="lg:col-span-6 space-y-6">
+        <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Sanctuary &amp; Service</span>
+        <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white tracking-wider leading-snug">
+          靜謐暗奢空間，<br>全程專人桌邊侍肉服務
+        </h2>
+        <p class="text-zinc-400 text-sm leading-loose font-light">
+          全館採用頂級下吸式靜音排煙系統，席間無油煙干擾。由受過專業訓練的侍肉師全程掌握炭溫與熟度，您只需舉杯暢談，優雅享受每一口巔峰美味。
         </p>
-        <div class="grid grid-cols-2 gap-4 mb-6">
-          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="BBQ Grill" class="rounded-xl h-44 w-full object-cover border border-white/10" />
-          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant Interior" class="rounded-xl h-44 w-full object-cover border border-white/10" />
-        </div>
-        <div class="flex items-center gap-6 text-sm text-gray-300">
-          <div><strong class="text-gold block text-lg">12 款</strong> 韓式小菜無限續</div>
-          <div class="h-8 w-px bg-white/10"></div>
-          <div><strong class="text-gold block text-lg">專人代烤</strong> 精準掌握熟度</div>
-          <div class="h-8 w-px bg-white/10"></div>
-          <div><strong class="text-gold block text-lg">僅供現場</strong> 公平依序候位</div>
+
+        <div class="grid grid-cols-2 gap-4 pt-2">
+          <div class="overflow-hidden border border-white/10">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="Charcoal Grill" class="h-52 w-full object-cover hover:scale-105 transition duration-700" />
+          </div>
+          <div class="overflow-hidden border border-white/10">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85" alt="Fine Dining Interior" class="h-52 w-full object-cover hover:scale-105 transition duration-700" />
+          </div>
         </div>
       </div>
 
-      <!-- Walk-in Policy Card (Replaces Booking Form) -->
-      <div class="bg-card p-6 sm:p-8 rounded-2xl border border-gold/30 shadow-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ember/15 border border-ember/40 text-ember text-xs font-bold mb-4">
-          <span>🚫 本店無提供電話及網路提前訂位服務</span>
+      <!-- Right: Walk-in Only Charter -->
+      <div class="lg:col-span-6 luxury-card p-8 sm:p-10">
+        <div class="inline-block border border-champagne/40 px-3.5 py-1 text-[11px] tracking-[0.22em] text-champagne uppercase mb-5">
+          Walk-In Only • 全時段僅供現場候位
         </div>
-        <h3 class="font-display text-2xl font-bold text-white mb-2">現場候位與入座須知</h3>
-        <p class="text-gray-400 text-sm mb-6">為維護所有貴賓的用餐公平性，全時段皆採現場登記依序帶位。</p>
+        <h3 class="font-serifTc text-2xl font-semibold text-white mb-2">現場抽號與入席禮賓規範</h3>
+        <p class="text-zinc-400 text-xs mb-8 font-light">為確保每位蒞臨賓客皆享有同等尊榮的款待，本店不開放電話與網路提前訂位。</p>
 
-        <div class="space-y-4 text-sm">
-          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
-            <span class="text-gold font-bold text-base">01</span>
+        <div class="space-y-5">
+          <div class="border-b border-white/10 pb-4 flex gap-4">
+            <span class="font-serifEn italic text-champagne text-lg">I.</span>
             <div>
-              <h4 class="font-semibold text-white">現場抽號登記時間</h4>
-              <p class="text-gray-400 text-xs mt-1 leading-relaxed">每日 <strong class="text-gray-200">11:15</strong> 起開放中午場現場登記；<strong class="text-gray-200">17:00</strong> 起開放晚餐場現場登記，額滿為止。</p>
+              <h4 class="text-sm font-medium text-white tracking-wider">現場登記抽號時段</h4>
+              <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed font-light">
+                午間席次於 <span class="text-champagne">11:15</span> 開放現場登記；晚間席次於 <span class="text-champagne">17:00</span> 開放現場登記，當日席次額滿即止。
+              </p>
             </div>
           </div>
 
-          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
-            <span class="text-gold font-bold text-base">02</span>
+          <div class="border-b border-white/10 pb-4 flex gap-4">
+            <span class="font-serifEn italic text-champagne text-lg">II.</span>
             <div>
-              <h4 class="font-semibold text-white">人員全數到齊方可入座</h4>
-              <p class="text-gray-400 text-xs mt-1 leading-relaxed">叫號時須<strong class="text-gray-200">同行用餐人員全數在場</strong>始得安排入座；過號將順延 3 組，逾時則需重新抽號。</p>
+              <h4 class="text-sm font-medium text-white tracking-wider">同行貴賓全數到齊入席</h4>
+              <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed font-light">
+                現場叫號時須<span class="text-champagne">所有同行貴賓皆在現場</span>方可帶位入座；若過號將順延 3 組，逾時則需重新抽號。
+              </p>
             </div>
           </div>
 
-          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
-            <span class="text-gold font-bold text-base">03</span>
+          <div class="border-b border-white/10 pb-4 flex gap-4">
+            <span class="font-serifEn italic text-champagne text-lg">III.</span>
             <div>
-              <h4 class="font-semibold text-white">用餐時間與低消規範</h4>
-              <p class="text-gray-400 text-xs mt-1 leading-relaxed">客滿時段用餐時間為 <strong class="text-gray-200">100 分鐘</strong>（自入座起算）。每位貴賓低消為一份單點肉品或套餐，另酌收 10% 服務費。</p>
+              <h4 class="text-sm font-medium text-white tracking-wider">席次時間與低消禮遇</h4>
+              <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed font-light">
+                尖峰時段用餐時間為 <span class="text-champagne">100 分鐘</span>。每位貴賓最低消費為一份單點肉品或主廚套餐，另酌收 10% 侍肉服務費。
+              </p>
             </div>
           </div>
 
-          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
-            <span class="text-gold font-bold text-base">04</span>
+          <div class="flex gap-4">
+            <span class="font-serifEn italic text-champagne text-lg">IV.</span>
             <div>
-              <h4 class="font-semibold text-white">提前建立點餐清單</h4>
-              <p class="text-gray-400 text-xs mt-1 leading-relaxed">候位期間可先於本網站將想吃的餐點加入「預算與點餐清單」，入座時出示畫面即可快速出餐。</p>
+              <h4 class="text-sm font-medium text-white tracking-wider">候位預選點餐服務</h4>
+              <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed font-light">
+                候位期間可先將喜愛料理加入「預選點餐清單」，入席時出示予侍肉師即可優先備餐。
+              </p>
             </div>
           </div>
         </div>
 
-        <button onclick="toggleDrawer()" class="w-full py-3.5 bg-gradient-to-r from-ember to-grill hover:opacity-95 text-white font-bold rounded-xl shadow-lg transition mt-6">
-          查看我的預選點餐清單（<span id="card-menu-count">0</span> 項）
+        <button onclick="toggleDrawer()" class="w-full py-4 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.22em] uppercase transition mt-8">
+          檢視我的預選清單（<span id="card-menu-count">0</span> 項）
         </button>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-black border-t border-white/10 py-12 text-sm text-gray-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+  <footer class="bg-obsidian border-t border-champagne/15 py-16 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-3 gap-10">
       <div>
-        <div class="flex items-center gap-2 text-white font-display font-bold text-lg mb-3">
-          <span>🔥 SEOUL FIRE BBQ</span>
-          <span class="font-kr text-gold text-xs">불맛</span>
+        <div class="flex items-baseline gap-2 text-white font-serifEn text-xl tracking-[0.22em] mb-3">
+          <span>SEOUL FIRE</span>
+          <span class="font-kr text-champagne text-xs">불맛</span>
         </div>
-        <p class="leading-relaxed">專注呈現頂級韓式炭火燒肉藝術，每日嚴選新鮮食材與職人侍肉服務，全時段僅供現場候位。</p>
+        <p class="leading-loose font-light text-zinc-400">
+          頂級韓式炭火燒肉割烹。以備長炭火與職人侍肉工藝，詮釋當代韓食美學。全時段僅供現場候位。
+        </p>
       </div>
       <div>
-        <h4 class="text-white font-semibold mb-3">門市地址與營業時間</h4>
-        <p>📍 臺中市西屯區文心路二段 168 號</p>
-        <p class="mt-1">⏰ 11:30 – 23:30（最後收客 22:00）</p>
+        <h4 class="text-champagne tracking-[0.2em] uppercase mb-3">Location &amp; Hours</h4>
+        <p class="text-zinc-300">臺中市西屯區文心路二段 168 號</p>
+        <p class="mt-1.5 text-zinc-400">11:30 – 23:30（最後點餐 22:00）</p>
       </div>
       <div>
-        <h4 class="text-white font-semibold mb-3">現場服務專線（無提供訂位）</h4>
-        <p>📞 門市電話：(04) 2258-8888</p>
-        <p class="mt-1">✉️ service@seoulfirebbq.tw</p>
+        <h4 class="text-champagne tracking-[0.2em] uppercase mb-3">Concierge</h4>
+        <p class="text-zinc-300">門市專線：(04) 2258-8888（無提供訂位）</p>
+        <p class="mt-1.5 text-zinc-400">service@seoulfirebbq.tw</p>
       </div>
     </div>
-    <div class="text-center text-xs text-gray-600 mt-10">
-      © 2026 SEOUL FIRE BBQ. 版權所有。
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[11px] text-zinc-600">
+      <span>© 2026 SEOUL FIRE BBQ. ALL RIGHTS RESERVED.</span>
+      <span class="mt-2 sm:mt-0 tracking-widest">WALK-IN ONLY • FINE KOREAN DINING</span>
     </div>
   </footer>
 
-  <!-- MEAL ESTIMATOR & ORDER LIST DRAWER -->
-  <div id="drawer-overlay" onclick="toggleDrawer()" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm"></div>
-  <aside id="estimator-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-card border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+  <!-- DRAWER: BUDGET ESTIMATOR & ORDER LIST -->
+  <div id="drawer-overlay" onclick="toggleDrawer()" class="fixed inset-0 bg-black/80 z-50 hidden backdrop-blur-sm"></div>
+  <aside id="estimator-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-surface border-l border-champagne/25 z-50 transform translate-x-full transition-transform duration-500 ease-out flex flex-col">
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
       <div>
-        <h3 class="font-display font-bold text-lg text-white">預算試算與預選點餐清單</h3>
-        <p class="text-xs text-gray-400">入座時可直接出示此清單給服務人員點餐</p>
+        <span class="font-serifEn italic text-champagne text-xs tracking-[0.2em]">Bespoke Selection</span>
+        <h3 class="font-serifTc font-semibold text-lg text-white mt-0.5">預算試算與預選點餐清單</h3>
       </div>
-      <button onclick="toggleDrawer()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      <button onclick="toggleDrawer()" class="text-zinc-400 hover:text-champagne text-2xl leading-none transition">&times;</button>
     </div>
 
-    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
-      <p class="text-gray-500 text-sm text-center py-10">尚未選擇任何餐點，快從菜單或智能推薦中加入吧！</p>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <p class="text-zinc-500 text-xs text-center py-12 tracking-wider">尚未選擇任何珍饌，請從菜單或侍肉師推薦中加入。</p>
     </div>
 
-    <div class="p-5 bg-charcoal border-t border-white/10 space-y-3">
-      <div class="flex items-center justify-between text-sm">
-        <span class="text-gray-300">均攤人數：</span>
-        <input type="number" id="split-people" min="1" max="50" value="4" oninput="renderCart()" class="w-20 bg-card border border-white/20 rounded px-2.5 py-1 text-right text-white font-semibold" />
+    <div class="p-6 bg-obsidian border-t border-champagne/20 space-y-3.5">
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-zinc-400 tracking-wider">均攤貴賓人數：</span>
+        <input type="number" id="split-people" min="1" max="50" value="4" oninput="renderCart()" class="w-20 bg-surface border border-champagne/30 px-2.5 py-1.5 text-right text-champagne font-medium focus:outline-none" />
       </div>
-      <div class="flex justify-between text-xs text-gray-400">
+      <div class="flex justify-between text-xs text-zinc-400">
         <span>餐點小計：</span>
         <span id="subtotal-price">NT$0</span>
       </div>
-      <div class="flex justify-between text-xs text-gray-400">
-        <span>服務費 (10%)：</span>
+      <div class="flex justify-between text-xs text-zinc-400">
+        <span>侍肉服務費 (10%)：</span>
         <span id="vat-price">NT$0</span>
       </div>
-      <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-white/10">
-        <span>預估總金額：</span>
-        <span id="total-price" class="text-gold">NT$0</span>
+      <div class="flex justify-between text-base font-medium text-white pt-3 border-t border-white/10">
+        <span class="font-serifTc">預估總金額：</span>
+        <span id="total-price" class="font-serifEn text-xl text-champagne">NT$0</span>
       </div>
-      <div class="flex justify-between text-sm font-semibold text-grill bg-grill/10 px-3 py-2 rounded-lg">
-        <span>每人平均分攤：</span>
-        <span id="per-person-price">NT$0 / 人</span>
+      <div class="flex justify-between text-xs text-champagne bg-champagne/10 border border-champagne/25 px-3.5 py-2.5">
+        <span>每位貴賓平均分攤：</span>
+        <span id="per-person-price" class="font-medium">NT$0 / 位</span>
       </div>
-      <button onclick="clearCart()" class="w-full py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 border border-white/15 font-medium rounded-lg text-xs transition">
-        清空目前清單
+      <button onclick="clearCart()" class="w-full py-2.5 bg-transparent hover:bg-white/5 text-zinc-400 hover:text-white border border-white/15 text-[11px] tracking-[0.2em] uppercase transition">
+        清空預選清單
       </button>
     </div>
   </aside>
@@ -361,113 +441,113 @@
     const menuData = [
       {
         id: 1,
-        name: "日本 A5 和牛霜降肋眼",
-        kr: "일본 A5 와규 등심",
+        name: "日本 A5 宮崎和牛霜降肋眼",
+        kr: "일본 A5 미야자키 와규 등심",
         category: "beef",
-        price: 1280,
-        badge: "⭐ 主廚精選",
-        pairing: "建議 5 分熟 • 搭配喜馬拉雅玫瑰鹽與現磨山葵",
-        desc: "大理石紋油花入口即化，備長炭高溫炙烤後散發濃郁脂香。",
-        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+        price: 1680,
+        badge: "CHEF'S SIGNATURE",
+        pairing: "建議 5 分熟 • 佐喜馬拉雅玫瑰鹽與現磨山葵",
+        desc: "細膩如雪花般的大理石紋油花，經備長炭高溫炙烤後入口即化，散發濃郁奶香。",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 2,
-        name: "宮廷水梨醬醃帶骨牛排",
+        name: "宮廷水梨秘製醬醃帶骨牛排",
         kr: "왕갈비 양념구이",
         category: "beef",
-        price: 780,
-        badge: "🔥 招牌必點",
-        pairing: "建議 7 分熟 • 搭配生菜與紫蘇葉包肉",
-        desc: "嚴選帶骨牛排以韓國水梨與蘋果特調醬汁醃漬 24 小時，清甜柔嫩。",
-        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80"
+        price: 920,
+        badge: "ROYAL RECIPE",
+        pairing: "建議 7 分熟 • 搭配有機芝麻葉與手作包肉醬",
+        desc: "嚴選帶骨牛小排以韓國水梨、蘋果與陳年醬油低溫醃漬 24 小時，清甜軟嫩。",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 3,
-        name: "14 日熟成厚切豬五花",
-        kr: "숙성 삼겹살",
+        name: "14 日濕式熟成厚切豬五花",
+        kr: "14일 숙성 삼겹살",
         category: "pork",
-        price: 440,
-        badge: "⭐ 主廚精選",
-        pairing: "建議全熟微焦 • 搭配烤蒜片、泡菜與 Ssamjang 醬",
-        desc: "低溫熟成 14 天鎖住肉汁，烤至外皮金黃酥脆，彈牙不膩口。",
-        img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80"
+        price: 520,
+        badge: "AGED 14 DAYS",
+        pairing: "建議全熟微焦 • 佐炭烤蒜片與陳年泡菜",
+        desc: "恆溫熟成 14 天凝聚肉汁甜度，表皮烤至金黃微脆，脂香清甜而不膩口。",
+        img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 4,
-        name: "韓式秘製辣醬梅花豬",
-        kr: "고추장 목살구이",
+        name: "首爾秘製辣醬熟成梅花豚",
+        kr: "고추장 숙성 목살구이",
         category: "pork",
-        price: 460,
-        badge: "🌶️ 微辣開胃",
-        pairing: "建議全熟 • 搭配柚香蘿蔔片解膩",
-        desc: "紮實帶彈性的豬梅花裹上陳年發酵辣醬，香辣帶勁、十分下飯。",
-        img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80"
+        price: 540,
+        badge: "SPICY GLAZE",
+        pairing: "建議全熟 • 搭配柚香冰釀蘿蔔片解膩",
+        desc: "選用油花均勻的肩胛梅花部位，裹上陳年發酵辣椒醬炭烤，醇厚辛香。",
+        img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 5,
         name: "炭烤北海道生食級干貝佐魚子醬",
-        kr: "관자 숯불구이",
+        kr: "북해도 관자 캐비아 구이",
         category: "seafood",
-        price: 580,
-        badge: "🌊 產地直送",
-        pairing: "建議 5 分熟 • 淋上檸檬奶油海鹽",
-        desc: "肥厚干貝微炙至表面金黃，內裡保有鮮甜滑嫩口感，奢華海味首選。",
-        img: "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=600&q=80"
+        price: 680,
+        badge: "OCEAN DELICACY",
+        pairing: "建議 5 分熟 • 點綴法國魚子醬與檸檬海鹽",
+        desc: "肥厚干貝微炙至雙面金黃，內裡保有鮮甜滑嫩口感，奢華海味首選。",
+        img: "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 6,
-        name: "韓式辣醬炭烤大虎蝦（4 尾）",
-        kr: "매콤 왕새우 구이",
+        name: "韓式青陽辣醬炭烤深海大虎蝦",
+        kr: "청양고추 왕새우 숯불구이",
         category: "seafood",
-        price: 520,
-        badge: "🌶️ 微辣炭香",
-        pairing: "建議全熟 • 搭配特調青陽辣椒蒜蓉醬",
-        desc: "肉質緊實彈牙的深海大虎蝦，刷上韓式辣醬炭烤後香氣四溢。",
-        img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80"
+        price: 620,
+        badge: "WILD CAUGHT",
+        pairing: "建議全熟 • 佐特調青陽辣椒蒜蓉奶油",
+        desc: "肉質緊實彈牙的深海大虎蝦（4 尾），刷上韓式辣醬炭烤後殼脆肉鮮。",
+        img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 7,
-        name: "首爾極上四人海陸豪華套餐",
-        kr: "서울 프리미엄 세트",
+        name: "首爾極上四人海陸私廚盛宴",
+        kr: "서울 프리미엄 오마카세 세트",
         category: "combo",
-        price: 2680,
-        badge: "👑 人氣冠軍",
-        pairing: "含專人全程代烤 • 附韓式蒸蛋與大醬鍋",
-        desc: "包含 A5 和牛肋眼、熟成豬五花、宮廷醬醃牛排、大虎蝦、海鮮豆腐鍋與蒸蛋。",
-        img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80"
+        price: 3480,
+        badge: "GRAND TASTING",
+        pairing: "含全程專人代烤 • 附韓式蒸蛋與豆腐泡菜鍋",
+        desc: "匯集日本 A5 和牛肋眼、宮廷醬醃牛排、14 日熟成豬五花、深海大虎蝦與經典鍋物。",
+        img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 8,
-        name: "五花肉嫩豆腐陳年泡菜鍋",
-        kr: "돼지고기 김치찌개",
+        name: "黑豚五花嫩豆腐陳年泡菜鍋",
+        kr: "흑돼지 김치찌개",
         category: "side",
-        price: 290,
-        badge: "🌶️ 經典暖胃",
-        pairing: "附白飯一碗 • 適合搭配烤肉享用",
-        desc: "以發酵半年以上的酸香泡菜搭配滑嫩豆腐與五花肉慢火熬煮。",
-        img: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=600&q=80"
+        price: 340,
+        badge: "CLASSIC STEW",
+        pairing: "附越光米飯一碗 • 溫潤暖胃首選",
+        desc: "以低溫發酵一年的陳年泡菜搭配手工鹽滷嫩豆腐與黑豚五花慢火熬煮。",
+        img: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 9,
-        name: "傳統全州熱石鍋拌飯",
-        kr: "전주 돌솥 비빔밥",
+        name: "全州傳統松露和牛熱石鍋拌飯",
+        kr: "전주 트러플 와규 돌솥비빔밥",
         category: "side",
-        price: 270,
-        badge: "🔥 鍋巴焦香",
-        pairing: "上桌靜置 30 秒再拌勻鍋巴更香脆",
-        desc: "滾燙石鍋鋪上香Q米飯、六種時蔬、牛肉末、半熟蛋與特製韓式辣醬。",
-        img: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=600&q=80"
+        price: 380,
+        badge: "TRUFFLE EDITION",
+        pairing: "上桌靜置 30 秒再拌勻，盡享焦香鍋巴",
+        desc: "滾燙花崗岩石鍋鋪上和牛末、六色時蔬、有機半熟蛋與黑松露辣醬。",
+        img: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=700&q=85"
       },
       {
         id: 10,
-        name: "水蜜桃 / 青葡萄風味燒酒",
-        kr: "과일 소주",
+        name: "濟州島青橘氣泡燒酒特調",
+        kr: "제주 청귤 소주 칵테일",
         category: "drink",
-        price: 190,
-        badge: "🥂 聚餐微醺",
-        pairing: "冰鎮 4°C 飲用 • 烤肉解膩最佳拍檔",
-        desc: "冰鎮透心的韓式水果燒酒，果香清甜順口，適合好友舉杯暢飲。",
-        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80"
+        price: 260,
+        badge: "SOMMELIER PICK",
+        pairing: "冰鎮 4°C 飲用 • 炭火燒肉最佳佐餐酒",
+        desc: "嚴選韓國蒸餾燒酒融合濟州島青橘果露與氣泡水，酸甜清爽、解膩生津。",
+        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=85"
       }
     ];
 
@@ -483,27 +563,32 @@
       const filtered = category === 'all' ? menuData : menuData.filter(item => item.category === category);
 
       grid.innerHTML = filtered.map(item => `
-        <div class="bg-card rounded-2xl overflow-hidden border border-white/10 card-hover flex flex-col">
-          <div class="relative h-52 overflow-hidden">
-            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 left-3 bg-black/80 backdrop-blur px-2.5 py-1 rounded-md text-xs font-medium text-white border border-white/15">
-              ${item.badge}
-            </span>
-            <span class="absolute top-3 right-3 bg-charcoal/90 backdrop-blur px-3 py-1 rounded-full text-gold font-bold text-sm border border-gold/40">
-              ${formatTWD(item.price)}
-            </span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <p class="font-kr text-xs text-grill mb-1">${item.kr}</p>
-              <h3 class="font-bold text-lg text-white mb-2">${item.name}</h3>
-              <p class="text-gray-400 text-xs leading-relaxed mb-3">${item.desc}</p>
-              <div class="bg-charcoal/80 border border-white/5 rounded-lg px-3 py-2 text-[11px] text-gold/90 mb-4">
-                💡 ${item.pairing}
+        <div class="luxury-card flex flex-col justify-between group">
+          <div>
+            <div class="relative h-60 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-black/30"></div>
+              <span class="absolute top-4 left-4 bg-obsidian/85 backdrop-blur-md px-3 py-1 text-[10px] tracking-[0.2em] text-champagne border border-champagne/30 uppercase">
+                ${item.badge}
+              </span>
+              <span class="absolute bottom-4 right-4 font-serifEn text-xl font-semibold text-champagne bg-obsidian/85 backdrop-blur-md px-3.5 py-1 border border-champagne/30">
+                ${formatTWD(item.price)}
+              </span>
+            </div>
+
+            <div class="p-6 pb-4">
+              <p class="font-kr text-[11px] text-zinc-500 tracking-widest mb-1.5">${item.kr}</p>
+              <h3 class="font-serifTc text-xl font-semibold text-white mb-2.5 group-hover:text-champagne transition">${item.name}</h3>
+              <p class="text-zinc-400 text-xs leading-relaxed font-light mb-4">${item.desc}</p>
+              <div class="border-t border-white/10 pt-3 text-[11px] text-champagne/85 font-light">
+                ✦ ${item.pairing}
               </div>
             </div>
-            <button onclick="addToCart(${item.id})" class="w-full py-2.5 bg-white/5 hover:bg-ember text-white border border-white/15 hover:border-ember rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
-              <span>+ 加入點餐清單</span>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button onclick="addToCart(${item.id})" class="w-full py-3 bg-transparent hover:bg-champagne text-champagne hover:text-obsidian border border-champagne/40 hover:border-champagne text-xs tracking-[0.2em] uppercase transition duration-300">
+              + 納入預選清單
             </button>
           </div>
         </div>
@@ -513,11 +598,11 @@
     function filterMenu(cat) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.cat === cat) {
-          btn.classList.add('bg-ember', 'text-white');
-          btn.classList.remove('bg-card', 'text-gray-300');
+          btn.classList.add('bg-champagne', 'text-obsidian', 'font-medium');
+          btn.classList.remove('bg-surface', 'text-zinc-400');
         } else {
-          btn.classList.remove('bg-ember', 'text-white');
-          btn.classList.add('bg-card', 'text-gray-300');
+          btn.classList.remove('bg-champagne', 'text-obsidian', 'font-medium');
+          btn.classList.add('bg-surface', 'text-zinc-400');
         }
       });
       renderMenu(cat);
@@ -551,13 +636,13 @@
       const lines = Object.entries(counts).map(([id, qty]) => {
         const item = menuData.find(m => m.id === Number(id));
         total += item.price * qty;
-        return `<span class="inline-block bg-card border border-white/10 px-2.5 py-1 rounded-lg mr-2 mb-1 text-xs text-white">
-          ${item.name} <strong class="text-gold">x${qty}</strong>
+        return `<span class="inline-block bg-surface border border-champagne/25 px-3 py-1.5 mr-2 mb-1.5 text-xs text-zinc-200">
+          ${item.name} <strong class="text-champagne ml-1">×${qty}</strong>
         </span>`;
       });
 
       document.getElementById('rec-items-list').innerHTML = `
-        <p class="text-xs text-gray-400 mb-2">為您精選以下 ${people} 人份專屬搭配：</p>
+        <p class="text-xs text-zinc-400 tracking-wider mb-2">侍肉師為 ${people} 位貴賓精選搭配：</p>
         <div>${lines.join('')}</div>
       `;
       document.getElementById('rec-total').innerText = formatTWD(total);
@@ -582,7 +667,7 @@
         renderCart();
         const badge = document.getElementById('cart-badge');
         badge.classList.add('scale-125');
-        setTimeout(() => badge.classList.remove('scale-125'), 200);
+        setTimeout(() => badge.classList.remove('scale-125'), 250);
       }
     }
 
@@ -608,18 +693,18 @@
       document.getElementById('card-menu-count').innerText = totalItems;
 
       if (cart.length === 0) {
-        container.innerHTML = `<p class="text-gray-500 text-sm text-center py-10">尚未選擇任何餐點，快從菜單或智能推薦中加入吧！</p>`;
+        container.innerHTML = `<p class="text-zinc-500 text-xs text-center py-12 tracking-wider">尚未選擇任何珍饌，請從菜單或侍肉師推薦中加入。</p>`;
       } else {
         container.innerHTML = cart.map(item => `
-          <div class="flex items-center justify-between gap-3 bg-charcoal p-3 rounded-xl border border-white/10">
+          <div class="flex items-center justify-between gap-3 bg-obsidian p-4 border border-white/10">
             <div class="flex-1">
-              <h4 class="text-sm font-semibold text-white">${item.name}</h4>
-              <p class="text-xs text-gold">${formatTWD(item.price * item.qty)}</p>
+              <h4 class="font-serifTc text-sm font-medium text-white">${item.name}</h4>
+              <p class="font-serifEn text-sm text-champagne mt-0.5">${formatTWD(item.price * item.qty)}</p>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-card hover:bg-white/10 text-white font-bold">-</button>
-              <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
-              <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-card hover:bg-white/10 text-white font-bold">+</button>
+            <div class="flex items-center gap-2.5">
+              <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 border border-white/20 hover:border-champagne text-zinc-300 hover:text-champagne text-xs transition">-</button>
+              <span class="text-xs font-medium w-4 text-center">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 border border-white/20 hover:border-champagne text-zinc-300 hover:text-champagne text-xs transition">+</button>
             </div>
           </div>
         `).join('');
@@ -634,7 +719,7 @@
       document.getElementById('subtotal-price').innerText = formatTWD(subtotal);
       document.getElementById('vat-price').innerText = formatTWD(vat);
       document.getElementById('total-price').innerText = formatTWD(total);
-      document.getElementById('per-person-price').innerText = formatTWD(perPerson) + ' / 人';
+      document.getElementById('per-person-price').innerText = formatTWD(perPerson) + ' / 位';
     }
 
     function toggleDrawer() {
@@ -654,4 +739,5 @@
     generateRecommendation();
   </script>
 </body>
+</html>
 </html>
