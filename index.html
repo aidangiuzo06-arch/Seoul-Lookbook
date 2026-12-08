@@ -36,7 +36,7 @@
       letter-spacing: 0.03em;
     }
     .glass-header {
-      background: rgba(9, 9, 11, 0.82);
+      background: rgba(9, 9, 11, 0.84);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -46,7 +46,7 @@
       -webkit-text-fill-color: transparent;
     }
     .luxury-card {
-      background: linear-gradient(180deg, rgba(24, 24, 28, 0.72) 0%, rgba(17, 17, 20, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(24, 24, 28, 0.75) 0%, rgba(17, 17, 20, 0.96) 100%);
       border: 1px solid rgba(226, 194, 117, 0.14);
       transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -59,6 +59,9 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(226, 194, 117, 0.35), transparent);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #09090B; }
     ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 3px; }
@@ -85,9 +88,9 @@
 
       <div class="hidden lg:flex items-center gap-8 text-xs tracking-[0.2em] text-zinc-400">
         <a href="#craft" class="hover:text-champagne transition duration-300">職人美學</a>
-        <a href="#gallery" class="hover:text-champagne transition duration-300">空間畫廊</a>
+        <a href="#gallery" class="hover:text-champagne transition duration-300">滑動畫廊</a>
         <a href="#recommender" class="hover:text-champagne transition duration-300">侍肉師配餐</a>
-        <a href="#menu" class="hover:text-champagne transition duration-300">珍饌菜單</a>
+        <a href="#menu" class="hover:text-champagne transition duration-300">珍饌菜單 (24)</a>
         <a href="#walkin" class="hover:text-champagne transition duration-300">現場候位</a>
       </div>
 
@@ -123,16 +126,16 @@
       </p>
 
       <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mb-12 leading-loose font-light">
-        嚴選日本 A5 宮崎和牛與 14 日低溫濕式熟成肉品，以紀州備長炭精準控溫炙烤。<br class="hidden sm:inline">
+        嚴選日本 A5 宮崎和牛、14 日濕式熟成肉品、手作韓式小菜與特調飲品，共 24 道精緻料理。<br class="hidden sm:inline">
         全館不開放提前訂位，僅為親臨現場的賓客獻上最新鮮的炭香饗宴。
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
         <a href="#gallery" class="w-full sm:w-auto px-9 py-4 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.25em] uppercase transition duration-300">
-          探索空間與炭火
+          滑動瀏覽圖集 (10)
         </a>
         <a href="#menu" class="w-full sm:w-auto px-9 py-4 bg-transparent hover:bg-white/5 text-champagne border border-champagne/40 hover:border-champagne text-xs tracking-[0.25em] uppercase transition duration-300">
-          鑑賞本季菜單
+          鑑賞完整菜單 (24)
         </a>
       </div>
     </div>
@@ -180,26 +183,35 @@
     </div>
   </section>
 
-  <!-- EXPANDED DINING & ATMOSPHERE GALLERY (6 PHOTOS + FILTER + LIGHTBOX) -->
+  <!-- HORIZONTAL SLIDING PHOTO GALLERY (10 PHOTOS + ARROWS + DRAG/SCROLL) -->
   <section id="gallery" class="py-24 bg-surface border-y border-champagne/15">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Visual Chronicle</span>
-        <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-wider">空間氛圍與炭火瞬間</h2>
-        <p class="text-zinc-400 text-sm mt-3 font-light">點擊任一影像可放大鑑賞細節，感受首爾暗奢燒肉美學</p>
-        <div class="hairline-divider w-32 mx-auto mt-6"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Sliding Visual Chronicle</span>
+          <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-1 tracking-wider">空間氛圍與炭火圖集（10 張）</h2>
+          <p class="text-zinc-400 text-xs sm:text-sm mt-2 font-light">可直接左右滑動或點擊左右箭頭瀏覽，點擊圖片可放大檢視</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="slideGallery(-1)" aria-label="上一組照片" class="w-11 h-11 border border-champagne/35 hover:border-champagne hover:bg-champagne hover:text-obsidian text-champagne flex items-center justify-center text-lg transition">
+            &#8249;
+          </button>
+          <button onclick="slideGallery(1)" aria-label="下一組照片" class="w-11 h-11 border border-champagne/35 hover:border-champagne hover:bg-champagne hover:text-obsidian text-champagne flex items-center justify-center text-lg transition">
+            &#8250;
+          </button>
+        </div>
       </div>
 
-      <!-- Gallery Filter Buttons -->
-      <div id="gallery-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
-        <button onclick="filterGallery('all')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-champagne text-obsidian font-medium transition" data-gcat="all">全部影像 (6)</button>
-        <button onclick="filterGallery('space')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-obsidian text-zinc-400 hover:text-champagne border border-white/10 transition" data-gcat="space">暗奢用餐空間</button>
-        <button onclick="filterGallery('grill')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-obsidian text-zinc-400 hover:text-champagne border border-white/10 transition" data-gcat="grill">炭火炙烤工藝</button>
-        <button onclick="filterGallery('table')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-obsidian text-zinc-400 hover:text-champagne border border-white/10 transition" data-gcat="table">餐桌擺盤與微醺</button>
+      <div id="gallery-filters" class="flex flex-wrap gap-2 sm:gap-3 mb-8">
+        <button onclick="filterGallery('all')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-champagne text-obsidian font-medium transition" data-gcat="all">全部影像 (10)</button>
+        <button onclick="filterGallery('space')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-obsidian text-zinc-400 hover:text-champagne border border-white/10 transition" data-gcat="space">暗奢空間 (3)</button>
+        <button onclick="filterGallery('grill')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-obsidian text-zinc-400 hover:text-champagne border border-white/10 transition" data-gcat="grill">炭火炙烤 (4)</button>
+        <button onclick="filterGallery('table')" class="g-filter-btn px-5 py-2 text-xs tracking-[0.18em] bg-obsidian text-zinc-400 hover:text-champagne border border-white/10 transition" data-gcat="table">餐桌與微醺 (3)</button>
       </div>
 
-      <!-- Gallery Grid -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="gallery-track" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-4"></div>
+      <div id="gallery-dots" class="flex items-center justify-center gap-2 mt-6"></div>
     </div>
   </section>
 
@@ -249,22 +261,22 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE LUXURY MENU -->
+  <!-- INTERACTIVE LUXURY MENU (24 ITEMS) -->
   <section id="menu" class="py-20 max-w-7xl mx-auto px-6 lg:px-10">
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Seasonal Menu</span>
-      <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-wider">本季珍饌與熟成肉品</h2>
+      <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Seasonal Menu • 24 Selections</span>
+      <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-wider">本季珍饌、小菜與特調飲品</h2>
       <div class="hairline-divider w-32 mx-auto mt-6"></div>
     </div>
 
     <div id="category-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-14">
-      <button onclick="filterMenu('all')" class="filter-btn active px-5 py-2.5 text-xs tracking-[0.18em] bg-champagne text-obsidian font-medium transition" data-cat="all">全部珍饌</button>
-      <button onclick="filterMenu('beef')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="beef">日本和牛 / 頂級牛</button>
-      <button onclick="filterMenu('pork')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="pork">熟成豚肉</button>
-      <button onclick="filterMenu('seafood')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="seafood">活體炭烤海鮮</button>
-      <button onclick="filterMenu('combo')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="combo">主廚精選套餐</button>
-      <button onclick="filterMenu('side')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="side">御膳鍋物與主食</button>
-      <button onclick="filterMenu('drink')" class="filter-btn px-5 py-2.5 text-xs tracking-[0.18em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="drink">特調與韓國名酒</button>
+      <button onclick="filterMenu('all')" class="filter-btn active px-4 py-2.5 text-xs tracking-[0.16em] bg-champagne text-obsidian font-medium transition" data-cat="all">全部品項 (24)</button>
+      <button onclick="filterMenu('beef')" class="filter-btn px-4 py-2.5 text-xs tracking-[0.16em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="beef">日本和牛 / 頂級牛 (4)</button>
+      <button onclick="filterMenu('pork')" class="filter-btn px-4 py-2.5 text-xs tracking-[0.16em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="pork">熟成豚肉 (3)</button>
+      <button onclick="filterMenu('seafood')" class="filter-btn px-4 py-2.5 text-xs tracking-[0.16em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="seafood">活體炭烤海鮮 (3)</button>
+      <button onclick="filterMenu('combo')" class="filter-btn px-4 py-2.5 text-xs tracking-[0.16em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="combo">主廚套餐 (2)</button>
+      <button onclick="filterMenu('side')" class="filter-btn px-4 py-2.5 text-xs tracking-[0.16em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="side">韓式小菜 / 附餐 (6)</button>
+      <button onclick="filterMenu('drink')" class="filter-btn px-4 py-2.5 text-xs tracking-[0.16em] bg-surface text-zinc-400 hover:text-champagne border border-white/10 transition" data-cat="drink">飲品與特調 (4)</button>
     </div>
 
     <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
@@ -431,12 +443,11 @@
   </aside>
 
   <script>
-    // 您可以直接在此陣列替換成自己的圖片網址或 GitHub 上傳的檔名
     const galleryData = [
       {
         id: 1,
         category: "space",
-        tag: "PRIVATE LOUNGE",
+        tag: "PRIVATE LOUNGE • 01",
         title: "首爾清潭洞風格暗奢用餐區",
         desc: "低調沉穩的暖光與深色木質調，搭配高效下吸式排煙系統，享受不受干擾的私密聚餐。",
         img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85"
@@ -444,7 +455,7 @@
       {
         id: 2,
         category: "grill",
-        tag: "BINCHOTAN FIRE",
+        tag: "BINCHOTAN FIRE • 02",
         title: "備長炭火炙烤與侍肉時刻",
         desc: "侍肉師精準掌控火候與翻面節奏，讓每一寸和牛油花均勻釋放炭烤香氣。",
         img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85"
@@ -452,7 +463,7 @@
       {
         id: 3,
         category: "grill",
-        tag: "AGED CUTS",
+        tag: "AGED CUTS • 03",
         title: "熟成肉品與炭烤主菜盛宴",
         desc: "厚切肉排與秘製醬烤部位同台登場，焦香四溢、肉汁飽滿。",
         img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=900&q=85"
@@ -460,7 +471,7 @@
       {
         id: 4,
         category: "table",
-        tag: "WAGYU & PLATING",
+        tag: "WAGYU & PLATING • 04",
         title: "極上霜降牛排精緻擺盤",
         desc: "選用高油花等級肉品細緻修清，呈現宛如割烹料理般的視覺與味覺饗宴。",
         img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=900&q=85"
@@ -468,7 +479,7 @@
       {
         id: 5,
         category: "table",
-        tag: "SIGNATURE STEW",
+        tag: "SIGNATURE STEW • 05",
         title: "熱騰騰韓式鍋物與暖胃湯品",
         desc: "酸香泡菜與濃郁湯底在席間沸騰，為炭火燒肉增添溫潤層次。",
         img: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=900&q=85"
@@ -476,14 +487,47 @@
       {
         id: 6,
         category: "table",
-        tag: "EVENING DRINKS",
+        tag: "EVENING DRINKS • 06",
         title: "深夜微醺特調與餐後小酌",
         desc: "冰鎮飲品與特調酒款相伴，讓夜晚的燒肉聚餐留下慵懶而難忘的尾韻。",
         img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 7,
+        category: "space",
+        tag: "AMBIENCE • 07",
+        title: "暖色燈影下的尊榮席次",
+        desc: "寬敞桌距與柔和光影營造放鬆氛圍，適合好友聚會與慶祝重要時刻。",
+        img: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 8,
+        category: "grill",
+        tag: "SEARED PERFECTION • 08",
+        title: "高溫炙烤鎖住豐盈肉汁",
+        desc: "精準火候讓表層微焦帶酥，切開瞬間肉汁緩緩流出。",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 9,
+        category: "grill",
+        tag: "PORK & GLAZE • 09",
+        title: "厚切熟成豚肉焦香誘惑",
+        desc: "外酥內嫩的熟成豬五花與秘製醬燒肉品，搭配生菜與蒜片最對味。",
+        img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 10,
+        category: "space",
+        tag: "CHEF COUNTER • 10",
+        title: "近距離欣賞侍肉職人手藝",
+        desc: "感受炭火溫度與專人服務節奏，每一道上桌都是剛好的熟度。",
+        img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85"
       }
     ];
 
     const menuData = [
+      // 頂級和牛 / 牛肉 (4)
       {
         id: 1,
         name: "日本 A5 宮崎和牛霜降肋眼",
@@ -507,6 +551,30 @@
         img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=85"
       },
       {
+        id: 11,
+        name: "厚切橫膈膜（牛腹脅肉）",
+        kr: "두툼한 안창살",
+        category: "beef",
+        price: 860,
+        badge: "RARE CUT",
+        pairing: "建議 5–7 分熟 • 佐現磨黑胡椒與蔥鹽醬",
+        desc: "每頭牛僅能取出的珍稀部位，肉質緊實帶有濃郁牛肉原香，嚼勁十足。",
+        img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 12,
+        name: "頂級厚切牛舌佐蔥鹽醬",
+        kr: "특상 우설 구이",
+        category: "beef",
+        price: 740,
+        badge: "CRISP & JUICY",
+        pairing: "建議 7 分熟 • 搭配青蔥麻油鹽與檸檬角",
+        desc: "精選牛舌中段厚切處理，炭火快烤後爽脆彈牙，搭配蔥鹽香氣倍增。",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // 熟成豚肉 (3)
+      {
         id: 3,
         name: "14 日濕式熟成厚切豬五花",
         kr: "14일 숙성 삼겹살",
@@ -528,6 +596,19 @@
         desc: "選用油花均勻的肩胛梅花部位，裹上陳年發酵辣椒醬炭烤，醇厚辛香。",
         img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=85"
       },
+      {
+        id: 13,
+        name: "炭烤霜降松阪豬（豬頸肉）",
+        kr: "항정살 숯불구이",
+        category: "pork",
+        price: 490,
+        badge: "CRISPY EDGE",
+        pairing: "建議全熟 • 搭配韓式辣蒜片與生菜",
+        desc: "油花分布均勻如雪花，烤至邊緣微焦帶脆，口感爽脆彈牙不膩。",
+        img: "https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // 活體炭烤海鮮 (3)
       {
         id: 5,
         name: "炭烤北海道生食級干貝佐魚子醬",
@@ -551,6 +632,19 @@
         img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=700&q=85"
       },
       {
+        id: 14,
+        name: "活凍南非鮮鮑魚炭烤奶油",
+        kr: "버터 전복 구이",
+        category: "seafood",
+        price: 720,
+        badge: "ABALONE",
+        pairing: "建議全熟 • 佐海苔奶油與蒜香醬汁",
+        desc: "整顆鮮鮑魚以備長炭慢烤，刷上發酵奶油提香，肉質Q彈鮮美。",
+        img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // 主廚套餐 (2)
+      {
         id: 7,
         name: "首爾極上四人海陸私廚盛宴",
         kr: "서울 프리미엄 오마카세 세트",
@@ -561,6 +655,19 @@
         desc: "匯集日本 A5 和牛肋眼、宮廷醬醃牛排、14 日熟成豬五花、深海大虎蝦與經典鍋物。",
         img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85"
       },
+      {
+        id: 15,
+        name: "雙人尊榮和牛品鑑套餐",
+        kr: "커플 와규 디너 코스",
+        category: "combo",
+        price: 2180,
+        badge: "COUPLE SPECIAL",
+        pairing: "含專人代烤 • 附韓式蒸蛋與石鍋拌飯擇一",
+        desc: "包含 A5 和牛霜降、厚切牛舌、14 日熟成豬五花與精緻主食，浪漫約會首選。",
+        img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // 韓式小菜 / 附餐 (6)
       {
         id: 8,
         name: "黑豚五花嫩豆腐陳年泡菜鍋",
@@ -584,6 +691,52 @@
         img: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=700&q=85"
       },
       {
+        id: 17,
+        name: "手作陳年辣白菜與宮廷小菜拼盤",
+        kr: "수제 김치 & 반찬 모둠",
+        category: "side",
+        price: 220,
+        badge: "BANCHAN",
+        pairing: "適合搭配烤肉包生菜或下酒享用",
+        desc: "精選發酵辣白菜、涼拌黃豆芽、韓式甜辣魚板與柚香蘿蔔，酸香開胃。",
+        img: "https://images.unsplash.com/photo-1583224964978-2257b960c3d3?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 18,
+        name: "韓式海苔香麻手捏飯糰",
+        kr: "주먹밥",
+        category: "side",
+        price: 180,
+        badge: "SIDE DISH",
+        pairing: "可搭配辣醬肉品或泡菜鍋湯汁",
+        desc: "白飯拌入烤海苔絲、白芝麻、香麻油與醃蘿蔔丁，捏成一口大小方便享用。",
+        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 19,
+        name: "起司玉米濃香鐵板小菜",
+        kr: "콘치즈 철판구이",
+        category: "side",
+        price: 210,
+        badge: "CHEESY SIDE",
+        pairing: "趁熱拉絲享用 • 甜鹹濃郁解辣好搭檔",
+        desc: "甜玉米粒拌入美乃滋與奶油，鋪上雙色起司炙烤至金黃牽絲，大人小孩都愛。",
+        img: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 20,
+        name: "酥脆海鮮青蔥煎餅",
+        kr: "해물파전",
+        category: "side",
+        price: 320,
+        badge: "CRISPY PANCAKE",
+        pairing: "沾取特調酸甜醬油醋 • 搭配瑪格利酒絕配",
+        desc: "大量鮮甜青蔥、蝦仁與花枝煎至邊緣金黃酥脆，內餡軟嫩、蔥香撲鼻。",
+        img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // 飲品與特調 (4)
+      {
         id: 10,
         name: "濟州島青橘氣泡燒酒特調",
         kr: "제주 청귤 소주 칵테일",
@@ -593,33 +746,111 @@
         pairing: "冰鎮 4°C 飲用 • 炭火燒肉最佳佐餐酒",
         desc: "嚴選韓國蒸餾燒酒融合濟州島青橘果露與氣泡水，酸甜清爽、解膩生津。",
         img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 16,
+        name: "首爾手工生米瑪格利酒（一壺）",
+        kr: "서울 생막걸리",
+        category: "drink",
+        price: 320,
+        badge: "TRADITIONAL",
+        pairing: "冰鎮飲用 • 柔和米香與微氣泡口感",
+        desc: "傳統韓國生米釀造酒，保留天然米香與細緻微氣泡，與烤肉及煎餅絕配。",
+        img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 21,
+        name: "冰鎮韓國原汁水梨飲",
+        kr: "갈아 만든 배 음료",
+        category: "drink",
+        price: 110,
+        badge: "NON-ALCOHOLIC",
+        pairing: "冰涼沁脾 • 搭配炭烤肉品清爽解膩",
+        desc: "韓國經典清甜水梨汁，帶有細緻果泥口感，香甜不膩，無酒精安心暢飲。",
+        img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 22,
+        name: "濟州蜜桃氣泡特調飲（無酒精）",
+        kr: "복숭아 에이드",
+        category: "drink",
+        price: 150,
+        badge: "SPARKLING ADE",
+        pairing: "氣泡綿密 • 酸甜果香適合各年齡層",
+        desc: "香甜水蜜桃果露搭配沁涼氣泡水與薄荷葉，視覺與口感皆清爽迷人。",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 23,
+        name: "韓國傳統玉米鬚茶（冰 / 熱）",
+        kr: "옥수수수염차",
+        category: "drink",
+        price: 90,
+        badge: "ZERO CALORIE",
+        pairing: "零熱量無糖 • 餐前餐後皆宜",
+        desc: "烘炒玉米鬚萃取茶湯，散發淡淡穀物清香，口感溫潤順口、零負擔。",
+        img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 24,
+        name: "冰鎮韓式生啤酒（500ml）",
+        kr: "한국 생맥주",
+        category: "drink",
+        price: 180,
+        badge: "CHILLED DRAFT",
+        pairing: "泡沫綿密 • 烤肉聚餐經典搭配",
+        desc: "低溫冰鎮拉格啤酒，麥香清爽、氣泡細緻，為炭火燒肉增添暢快節奏。",
+        img: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=700&q=85"
       }
     ];
 
     let cart = [];
     let currentRecommendedIds = [];
+    let activeGalleryList = galleryData;
 
     function formatTWD(amount) {
       return 'NT$' + amount.toLocaleString('zh-TW');
     }
 
     function renderGallery(category = 'all') {
-      const grid = document.getElementById('gallery-grid');
-      const filtered = category === 'all' ? galleryData : galleryData.filter(item => item.category === category);
+      activeGalleryList = category === 'all' ? galleryData : galleryData.filter(item => item.category === category);
+      const track = document.getElementById('gallery-track');
+      const dots = document.getElementById('gallery-dots');
 
-      grid.innerHTML = filtered.map(item => `
-        <div onclick="openLightbox(${item.id})" class="group relative overflow-hidden border border-white/10 hover:border-champagne/50 bg-obsidian cursor-pointer transition duration-500">
+      track.innerHTML = activeGalleryList.map((item, idx) => `
+        <div onclick="openLightbox(${item.id})" class="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[31%] group relative overflow-hidden border border-white/10 hover:border-champagne/55 bg-obsidian cursor-pointer transition duration-500">
           <div class="h-64 overflow-hidden">
             <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           </div>
-          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent opacity-95"></div>
           <div class="absolute bottom-0 inset-x-0 p-5">
-            <span class="text-[10px] tracking-[0.22em] text-champagne uppercase block mb-1">${item.tag}</span>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] tracking-[0.22em] text-champagne uppercase">${item.tag}</span>
+              <span class="text-[10px] text-zinc-400">#${idx + 1}</span>
+            </div>
             <h3 class="font-serifTc text-base font-semibold text-white group-hover:text-champagne transition">${item.title}</h3>
             <p class="text-zinc-400 text-xs mt-1 line-clamp-1 font-light">${item.desc}</p>
           </div>
         </div>
       `).join('');
+
+      dots.innerHTML = activeGalleryList.map((_, idx) => `
+        <button onclick="scrollToGalleryIndex(${idx})" aria-label="前往第 ${idx + 1} 張照片" class="w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-champagne transition"></button>
+      `).join('');
+
+      track.scrollLeft = 0;
+    }
+
+    function slideGallery(direction) {
+      const track = document.getElementById('gallery-track');
+      const cardWidth = track.firstElementChild ? track.firstElementChild.offsetWidth + 24 : 380;
+      track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+    }
+
+    function scrollToGalleryIndex(idx) {
+      const track = document.getElementById('gallery-track');
+      const cardWidth = track.firstElementChild ? track.firstElementChild.offsetWidth + 24 : 380;
+      track.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
     }
 
     function filterGallery(cat) {
@@ -711,17 +942,17 @@
 
       let ids = [];
       if (people === '2') {
-        if (style === 'beef') ids = [1, 5, 9];
-        else if (style === 'spicy') ids = [4, 6, 8, 10];
-        else ids = [2, 3, 9];
+        if (style === 'beef') ids = [1, 12, 19, 21];
+        else if (style === 'spicy') ids = [4, 6, 18, 22];
+        else ids = [15, 19, 22];
       } else if (people === '4') {
-        if (style === 'beef') ids = [1, 2, 5, 8, 9];
-        else if (style === 'spicy') ids = [3, 4, 6, 8, 10, 10];
-        else ids = [7, 5, 10];
+        if (style === 'beef') ids = [1, 11, 12, 17, 19, 16];
+        else if (style === 'spicy') ids = [3, 4, 6, 18, 20, 10, 24];
+        else ids = [7, 17, 19, 22, 16];
       } else {
-        if (style === 'beef') ids = [7, 1, 1, 5, 9];
-        else if (style === 'spicy') ids = [7, 4, 6, 8, 10, 10];
-        else ids = [7, 3, 6, 9, 10, 10];
+        if (style === 'beef') ids = [7, 1, 11, 14, 17, 19, 16, 21];
+        else if (style === 'spicy') ids = [7, 4, 6, 18, 20, 10, 24, 22];
+        else ids = [7, 13, 14, 17, 19, 20, 16, 21];
       }
 
       currentRecommendedIds = ids;
@@ -739,7 +970,7 @@
       });
 
       document.getElementById('rec-items-list').innerHTML = `
-        <p class="text-xs text-zinc-400 tracking-wider mb-2">侍肉師為 ${people} 位貴賓精選搭配：</p>
+        <p class="text-xs text-zinc-400 tracking-wider mb-2">侍肉師為 ${people} 位貴賓精選搭配（含小菜與飲品）：</p>
         <div>${lines.join('')}</div>
       `;
       document.getElementById('rec-total').innerText = formatTWD(total);
