@@ -53,11 +53,11 @@
         <a href="#recommender" class="hover:text-gold transition">智能點餐推薦</a>
         <a href="#menu" class="hover:text-gold transition">精選菜單</a>
         <a href="#ssam" class="hover:text-gold transition">包肉指南</a>
-        <a href="#booking" class="hover:text-gold transition">線上訂位</a>
+        <a href="#walkin" class="hover:text-gold transition">現場候位須知</a>
       </div>
 
       <button onclick="toggleDrawer()" class="relative flex items-center gap-2 bg-card hover:bg-white/10 border border-gold/50 px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
-        <span>🧾 預算試算</span>
+        <span>🧾 預算與點餐清單</span>
         <span id="cart-badge" class="bg-ember text-white text-xs font-bold px-2 py-0.5 rounded-full transition-transform">0</span>
       </button>
     </div>
@@ -74,17 +74,17 @@
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold/30 text-gold text-xs tracking-[0.2em] mb-5">
         <span class="font-kr">정통 한국 숯불구이</span>
         <span>•</span>
-        <span>SEOUL FINE K-BBQ</span>
+        <span>全時段僅供現場候位</span>
       </div>
       <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6">
         極致炭火美學 <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-ember via-grill to-gold">首爾頂級燒肉饗宴</span>
       </h1>
       <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
-        嚴選日本 A5 和牛、14 日低溫熟成豬五花與直送炭烤海鮮，以天然備長炭高溫鎖住肉汁，搭配十餘款手作韓式小菜無限續加。
+        嚴選日本 A5 和牛、14 日低溫熟成豬五花與直送炭烤海鮮，以天然備長炭高溫鎖住肉汁。本店採全現場抽號候位制，不開放提前預約，把最新鮮的炭火美味留給現場每一位饕客。
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#booking" class="w-full sm:w-auto px-8 py-3.5 bg-ember hover:bg-red-600 text-white font-semibold rounded-full shadow-lg shadow-ember/30 transition">
-          立即預約席次
+        <a href="#walkin" class="w-full sm:w-auto px-8 py-3.5 bg-ember hover:bg-red-600 text-white font-semibold rounded-full shadow-lg shadow-ember/30 transition">
+          查看現場候位規則
         </a>
         <a href="#recommender" class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-full border border-gold/40 backdrop-blur transition">
           ✨ 今天烤什麼？智能配餐
@@ -123,7 +123,7 @@
         <div>
           <span class="text-gold text-xs font-bold uppercase tracking-widest">AI 侍肉師推薦 • Smart Pairing</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">今天烤什麼？一鍵智能配餐</h2>
-          <p class="text-gray-400 text-sm mt-1">選擇用餐人數與偏好風味，為您自動搭配黃金比例燒肉組合</p>
+          <p class="text-gray-400 text-sm mt-1">候位時先選好餐點清單，入座後即可快速點餐免等待</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -146,16 +146,14 @@
       </div>
 
       <div id="rec-result" class="bg-charcoal/90 border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div id="rec-items-list" class="text-sm text-gray-300 space-y-1">
-          <!-- Populated by JS -->
-        </div>
+        <div id="rec-items-list" class="text-sm text-gray-300 space-y-1"></div>
         <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
           <div class="text-right">
             <span class="text-xs text-gray-400 block">組合預估小計</span>
             <span id="rec-total" class="text-lg font-bold text-gold">NT$0</span>
           </div>
           <button onclick="applyRecommendation()" class="px-5 py-2.5 bg-ember hover:bg-red-600 text-white font-semibold rounded-xl text-sm transition whitespace-nowrap">
-            + 全部加入試算
+            + 全部加入清單
           </button>
         </div>
       </div>
@@ -167,7 +165,7 @@
     <div class="text-center mb-12">
       <span class="text-gold text-xs font-bold uppercase tracking-widest">메뉴 • Premium Menu</span>
       <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">招牌燒肉與海陸珍饌</h2>
-      <p class="text-gray-400 mt-2 text-sm">每道料理皆附主廚建議熟度與最佳沾醬搭配，點擊即可加入預算試算</p>
+      <p class="text-gray-400 mt-2 text-sm">每道料理皆附主廚建議熟度與最佳沾醬搭配，點擊即可加入點餐清單</p>
     </div>
 
     <!-- Filter Buttons -->
@@ -219,12 +217,12 @@
     </div>
   </section>
 
-  <!-- SPACE & BOOKING SECTION -->
-  <section id="booking" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- WALK-IN ONLY POLICY & SPACE SECTION (NO RESERVATION) -->
+  <section id="walkin" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <!-- Info / Space -->
-      <div id="about">
-        <span class="text-gold text-xs font-bold uppercase tracking-widest">공간 및 예약 • 用餐環境與訂位</span>
+      <div>
+        <span class="text-gold text-xs font-bold uppercase tracking-widest">공간 및 이용안내 • 用餐環境與理念</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">沉穩奢華空間，全程專人桌邊代烤</h2>
         <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
           靈感源自首爾江南頂級燒肉會所，配置高效下吸式排煙系統與專業侍肉師桌邊代烤服務，讓您優雅享受最佳熟度的極致美味。
@@ -238,70 +236,55 @@
           <div class="h-8 w-px bg-white/10"></div>
           <div><strong class="text-gold block text-lg">專人代烤</strong> 精準掌握熟度</div>
           <div class="h-8 w-px bg-white/10"></div>
-          <div><strong class="text-gold block text-lg">VIP 包廂</strong> 獨立隱密 6–16 人</div>
+          <div><strong class="text-gold block text-lg">僅供現場</strong> 公平依序候位</div>
         </div>
       </div>
 
-      <!-- Reservation Form -->
-      <div class="bg-card p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl">
-        <h3 class="font-display text-2xl font-bold text-white mb-6">線上預約訂位</h3>
-        <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-gray-400 mb-1">貴賓姓名 *</label>
-              <input type="text" id="cust-name" required placeholder="林小明" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
-            </div>
-            <div>
-              <label class="block text-xs text-gray-400 mb-1">聯絡電話 *</label>
-              <input type="tel" id="cust-phone" required placeholder="0912-345-678" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
-            </div>
-          </div>
+      <!-- Walk-in Policy Card (Replaces Booking Form) -->
+      <div class="bg-card p-6 sm:p-8 rounded-2xl border border-gold/30 shadow-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ember/15 border border-ember/40 text-ember text-xs font-bold mb-4">
+          <span>🚫 本店無提供電話及網路提前訂位服務</span>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white mb-2">現場候位與入座須知</h3>
+        <p class="text-gray-400 text-sm mb-6">為維護所有貴賓的用餐公平性，全時段皆採現場登記依序帶位。</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="space-y-4 text-sm">
+          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
+            <span class="text-gold font-bold text-base">01</span>
             <div>
-              <label class="block text-xs text-gray-400 mb-1">用餐日期 *</label>
-              <input type="date" id="book-date" required class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
-            </div>
-            <div>
-              <label class="block text-xs text-gray-400 mb-1">用餐時段 *</label>
-              <select id="book-time" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-                <option>11:30</option>
-                <option>12:30</option>
-                <option>18:00</option>
-                <option selected>19:00</option>
-                <option>20:00</option>
-                <option>21:00</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs text-gray-400 mb-1">用餐人數 *</label>
-              <input type="number" id="book-guests" min="1" max="30" value="4" required class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+              <h4 class="font-semibold text-white">現場抽號登記時間</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">每日 <strong class="text-gray-200">11:15</strong> 起開放中午場現場登記；<strong class="text-gray-200">17:00</strong> 起開放晚餐場現場登記，額滿為止。</p>
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs text-gray-400 mb-1">座位區域偏好</label>
-            <select id="book-area" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-              <option value="主用餐區（專人桌邊代烤）">主用餐區（專人桌邊代烤）</option>
-              <option value="靠窗夜景雅座">靠窗夜景雅座</option>
-              <option value="VIP 獨立包廂（6 人以上適用）">VIP 獨立包廂（6 人以上適用）</option>
-            </select>
+          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
+            <span class="text-gold font-bold text-base">02</span>
+            <div>
+              <h4 class="font-semibold text-white">人員全數到齊方可入座</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">叫號時須<strong class="text-gray-200">同行用餐人員全數在場</strong>始得安排入座；過號將順延 3 組，逾時則需重新抽號。</p>
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs text-gray-400 mb-1">特殊需求備註（選填）</label>
-            <input type="text" id="book-notes" placeholder="例如：慶生紀念日、需要兒童座椅、不吃牛或海鮮過敏..." class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
+            <span class="text-gold font-bold text-base">03</span>
+            <div>
+              <h4 class="font-semibold text-white">用餐時間與低消規範</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">客滿時段用餐時間為 <strong class="text-gray-200">100 分鐘</strong>（自入座起算）。每位貴賓低消為一份單點肉品或套餐，另酌收 10% 服務費。</p>
+            </div>
           </div>
 
-          <label class="flex items-center gap-2.5 text-sm text-gray-300 cursor-pointer pt-1">
-            <input type="checkbox" id="attach-menu" checked class="accent-ember w-4 h-4" />
-            <span>一併附上預算試算清單中的餐點（目前共 <span id="form-menu-count" class="text-gold font-semibold">0</span> 項）</span>
-          </label>
+          <div class="bg-charcoal p-4 rounded-xl border border-white/10 flex items-start gap-3.5">
+            <span class="text-gold font-bold text-base">04</span>
+            <div>
+              <h4 class="font-semibold text-white">提前建立點餐清單</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">候位期間可先於本網站將想吃的餐點加入「預算與點餐清單」，入座時出示畫面即可快速出餐。</p>
+            </div>
+          </div>
+        </div>
 
-          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-ember to-grill hover:opacity-95 text-white font-bold rounded-lg shadow-lg transition mt-2">
-            確認送出訂位
-          </button>
-        </form>
+        <button onclick="toggleDrawer()" class="w-full py-3.5 bg-gradient-to-r from-ember to-grill hover:opacity-95 text-white font-bold rounded-xl shadow-lg transition mt-6">
+          查看我的預選點餐清單（<span id="card-menu-count">0</span> 項）
+        </button>
       </div>
     </div>
   </section>
@@ -314,17 +297,17 @@
           <span>🔥 SEOUL FIRE BBQ</span>
           <span class="font-kr text-gold text-xs">불맛</span>
         </div>
-        <p class="leading-relaxed">專注呈現頂級韓式炭火燒肉藝術，每日嚴選新鮮食材與職人侍肉服務，款待每一位貴賓。</p>
+        <p class="leading-relaxed">專注呈現頂級韓式炭火燒肉藝術，每日嚴選新鮮食材與職人侍肉服務，全時段僅供現場候位。</p>
       </div>
       <div>
         <h4 class="text-white font-semibold mb-3">門市地址與營業時間</h4>
         <p>📍 臺中市西屯區文心路二段 168 號</p>
-        <p class="mt-1">⏰ 11:30 – 23:30（全年無休）</p>
+        <p class="mt-1">⏰ 11:30 – 23:30（最後收客 22:00）</p>
       </div>
       <div>
-        <h4 class="text-white font-semibold mb-3">聯繫與包場洽詢</h4>
-        <p>📞 訂位專線：(04) 2258-8888</p>
-        <p class="mt-1">✉️ vip@seoulfirebbq.tw</p>
+        <h4 class="text-white font-semibold mb-3">現場服務專線（無提供訂位）</h4>
+        <p>📞 門市電話：(04) 2258-8888</p>
+        <p class="mt-1">✉️ service@seoulfirebbq.tw</p>
       </div>
     </div>
     <div class="text-center text-xs text-gray-600 mt-10">
@@ -332,13 +315,13 @@
     </div>
   </footer>
 
-  <!-- MEAL ESTIMATOR DRAWER -->
+  <!-- MEAL ESTIMATOR & ORDER LIST DRAWER -->
   <div id="drawer-overlay" onclick="toggleDrawer()" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm"></div>
   <aside id="estimator-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-card border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-5 border-b border-white/10 flex items-center justify-between">
       <div>
-        <h3 class="font-display font-bold text-lg text-white">聚餐預算試算</h3>
-        <p class="text-xs text-gray-400">自動試算含服務費總額與每人均攤金額</p>
+        <h3 class="font-display font-bold text-lg text-white">預算試算與預選點餐清單</h3>
+        <p class="text-xs text-gray-400">入座時可直接出示此清單給服務人員點餐</p>
       </div>
       <button onclick="toggleDrawer()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
     </div>
@@ -368,22 +351,11 @@
         <span>每人平均分攤：</span>
         <span id="per-person-price">NT$0 / 人</span>
       </div>
-      <a href="#booking" onclick="toggleDrawer()" class="block text-center w-full py-3 bg-ember hover:bg-red-600 text-white font-semibold rounded-lg text-sm transition">
-        帶著這份清單去訂位
-      </a>
+      <button onclick="clearCart()" class="w-full py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 border border-white/15 font-medium rounded-lg text-xs transition">
+        清空目前清單
+      </button>
     </div>
   </aside>
-
-  <!-- BOOKING CONFIRMATION MODAL -->
-  <div id="booking-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
-    <div class="bg-card border border-gold/40 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
-      <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">✓</div>
-      <h3 class="font-display text-2xl font-bold text-white mb-1">訂位預約成功！</h3>
-      <p class="text-xs text-gold font-mono mb-4">訂位編號：<span id="booking-code" class="font-bold text-sm"></span></p>
-      <div id="booking-summary" class="bg-charcoal rounded-xl p-4 text-left text-xs text-gray-300 space-y-1.5 mb-5 border border-white/10"></div>
-      <button onclick="closeModal()" class="w-full py-2.5 bg-gold text-charcoal font-bold rounded-lg hover:opacity-90 transition">完成</button>
-    </div>
-  </div>
 
   <script>
     const menuData = [
@@ -531,7 +503,7 @@
               </div>
             </div>
             <button onclick="addToCart(${item.id})" class="w-full py-2.5 bg-white/5 hover:bg-ember text-white border border-white/15 hover:border-ember rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
-              <span>+ 加入預算試算</span>
+              <span>+ 加入點餐清單</span>
             </button>
           </div>
         </div>
@@ -551,7 +523,6 @@
       renderMenu(cat);
     }
 
-    // Smart Recommender Logic
     function generateRecommendation() {
       const people = document.getElementById('rec-people').value;
       const style = document.getElementById('rec-style').value;
@@ -573,7 +544,6 @@
 
       currentRecommendedIds = ids;
 
-      // Group counts for display
       const counts = {};
       ids.forEach(id => counts[id] = (counts[id] || 0) + 1);
 
@@ -626,11 +596,16 @@
       renderCart();
     }
 
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
     function renderCart() {
       const container = document.getElementById('cart-items');
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById('cart-badge').innerText = totalItems;
-      document.getElementById('form-menu-count').innerText = totalItems;
+      document.getElementById('card-menu-count').innerText = totalItems;
 
       if (cart.length === 0) {
         container.innerHTML = `<p class="text-gray-500 text-sm text-center py-10">尚未選擇任何餐點，快從菜單或智能推薦中加入吧！</p>`;
@@ -675,47 +650,6 @@
       }
     }
 
-    function handleBooking(e) {
-      e.preventDefault();
-      const name = document.getElementById('cust-name').value;
-      const phone = document.getElementById('cust-phone').value;
-      const date = document.getElementById('book-date').value;
-      const time = document.getElementById('book-time').value;
-      const guests = document.getElementById('book-guests').value;
-      const area = document.getElementById('book-area').value;
-      const notes = document.getElementById('book-notes').value.trim();
-      const attachMenu = document.getElementById('attach-menu').checked;
-
-      const randomCode = 'SF-' + Math.floor(100000 + Math.random() * 900000);
-      document.getElementById('booking-code').innerText = randomCode;
-
-      let notesHtml = notes ? `<p><strong class="text-white">特殊需求：</strong>${notes}</p>` : '';
-      let menuSummary = '';
-      if (attachMenu && cart.length > 0) {
-        const itemsText = cart.map(c => `${c.name} (x${c.qty})`).join('、');
-        menuSummary = `<p><strong class="text-gold">預選餐點：</strong>${itemsText}</p>`;
-      }
-
-      document.getElementById('booking-summary').innerHTML = `
-        <p><strong class="text-white">貴賓姓名：</strong>${name}（${phone}）</p>
-        <p><strong class="text-white">預約時段：</strong>${date} ${time}</p>
-        <p><strong class="text-white">人數與區域：</strong>${guests} 位 — ${area}</p>
-        ${notesHtml}
-        ${menuSummary}
-      `;
-
-      const modal = document.getElementById('booking-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('booking-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('book-date').valueAsDate = new Date();
     renderMenu();
     generateRecommendation();
   </script>
