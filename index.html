@@ -91,7 +91,7 @@
         <a href="#gallery" class="hover:text-champagne transition duration-300">滑動畫廊</a>
         <a href="#recommender" class="hover:text-champagne transition duration-300">侍肉師配餐</a>
         <a href="#menu" class="hover:text-champagne transition duration-300">珍饌菜單 (24)</a>
-        <a href="#walkin" class="hover:text-champagne transition duration-300">現場候位</a>
+        <a href="#booking" class="hover:text-champagne transition duration-300">線上訂位</a>
       </div>
 
       <button onclick="toggleDrawer()" class="flex items-center gap-3 bg-surface hover:bg-elevated border border-champagne/35 hover:border-champagne px-5 py-2.5 text-xs tracking-[0.15em] text-champagne transition duration-300">
@@ -113,7 +113,7 @@
       <div class="inline-flex items-center gap-3 px-5 py-2 border border-champagne/30 bg-obsidian/60 backdrop-blur-md text-champagne text-[11px] tracking-[0.3em] mb-8 uppercase">
         <span>Seoul • Taichung</span>
         <span class="text-champagne/40">|</span>
-        <span>全時段僅供現場候位</span>
+        <span>尊榮席次開放線上預約</span>
       </div>
 
       <h1 class="font-serifTc text-4xl sm:text-6xl md:text-7xl font-semibold text-white leading-[1.2] mb-6 tracking-wider">
@@ -127,12 +127,12 @@
 
       <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mb-12 leading-loose font-light">
         嚴選日本 A5 宮崎和牛、14 日濕式熟成肉品、手作韓式小菜與特調飲品，共 24 道精緻料理。<br class="hidden sm:inline">
-        全館不開放提前訂位，僅為親臨現場的賓客獻上最新鮮的炭香饗宴。
+        以紀州備長炭精準控溫炙烤，由專人桌邊侍肉，為您打造難忘的首爾燒肉盛宴。
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
-        <a href="#gallery" class="w-full sm:w-auto px-9 py-4 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.25em] uppercase transition duration-300">
-          滑動瀏覽圖集 (10)
+        <a href="#booking" class="w-full sm:w-auto px-9 py-4 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.25em] uppercase transition duration-300">
+          立即線上訂位
         </a>
         <a href="#menu" class="w-full sm:w-auto px-9 py-4 bg-transparent hover:bg-white/5 text-champagne border border-champagne/40 hover:border-champagne text-xs tracking-[0.25em] uppercase transition duration-300">
           鑑賞完整菜單 (24)
@@ -224,7 +224,7 @@
         <div>
           <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Bespoke Pairing</span>
           <h2 class="font-serifTc text-2xl sm:text-3xl font-semibold text-white mt-1 tracking-wider">侍肉師專屬配餐建議</h2>
-          <p class="text-zinc-400 text-sm mt-2 font-light">候位期間預先挑選心儀組合，入座後出示清單即可由專人立即為您開烤</p>
+          <p class="text-zinc-400 text-sm mt-2 font-light">挑選心儀組合並納入預選清單，訂位時可一併附上加速出餐</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -254,7 +254,7 @@
             <span id="rec-total" class="font-serifEn text-2xl font-semibold text-champagne">NT$0</span>
           </div>
           <button onclick="applyRecommendation()" class="px-6 py-3 border border-champagne text-champagne hover:bg-champagne hover:text-obsidian text-xs tracking-[0.2em] uppercase transition whitespace-nowrap">
-            納入點餐清單
+            納入預選清單
           </button>
         </div>
       </div>
@@ -316,40 +316,96 @@
     </div>
   </section>
 
-  <!-- WALK-IN ONLY POLICY SECTION -->
-  <section id="walkin" class="py-24 max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="luxury-card p-8 sm:p-12">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
-        <div>
-          <div class="inline-block border border-champagne/40 px-3.5 py-1 text-[11px] tracking-[0.22em] text-champagne uppercase mb-3">
-            Walk-In Only • 全時段僅供現場候位
-          </div>
-          <h2 class="font-serifTc text-2xl sm:text-3xl font-semibold text-white">現場抽號與入席禮賓規範</h2>
-          <p class="text-zinc-400 text-xs sm:text-sm mt-2 font-light">本店不開放電話與網路提前訂位，所有席次皆依現場登記順序安排。</p>
-        </div>
+  <!-- RESERVATION / BOOKING SECTION -->
+  <section id="booking" class="py-24 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left: Dining Space & Service Highlights -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="font-serifEn italic text-champagne text-base tracking-[0.2em]">Table Reservation</span>
+        <h2 class="font-serifTc text-3xl sm:text-4xl font-semibold text-white tracking-wider leading-snug">
+          預約您的<br>專屬炭火席次
+        </h2>
+        <p class="text-zinc-400 text-sm leading-loose font-light">
+          無論是雙人約會、好友聚餐或商務宴客，皆可提前線上預約席次。全館配置高效下吸式排煙系統與專人桌邊代烤服務，為您保留最完美的用餐體驗。
+        </p>
 
-        <button onclick="toggleDrawer()" class="px-7 py-3.5 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.2em] uppercase transition whitespace-nowrap">
-          檢視預選清單（<span id="card-menu-count">0</span> 項）
-        </button>
+        <div class="luxury-card p-6 space-y-4 text-xs text-zinc-300">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="text-zinc-400">席次保留時間</span>
+            <span class="text-champagne font-medium">逾時 15 分鐘自動釋出</span>
+          </div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="text-zinc-400">VIP 獨立包廂</span>
+            <span class="text-champagne font-medium">6–16 位貴賓專屬空間</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-zinc-400">服務費說明</span>
+            <span class="text-champagne font-medium">酌收 10% 侍肉服務費</span>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8">
-        <div class="bg-obsidian/70 p-6 border border-white/10">
-          <span class="font-serifEn italic text-champagne text-lg block mb-2">01 / 登記時段</span>
-          <p class="text-zinc-300 text-xs leading-relaxed font-light">午間 11:15、晚間 17:00 開放現場抽號登記，當日席次額滿即止。</p>
-        </div>
-        <div class="bg-obsidian/70 p-6 border border-white/10">
-          <span class="font-serifEn italic text-champagne text-lg block mb-2">02 / 全數到齊</span>
-          <p class="text-zinc-300 text-xs leading-relaxed font-light">叫號時須同行貴賓全數在場方可入座；過號順延 3 組，逾時需重新抽號。</p>
-        </div>
-        <div class="bg-obsidian/70 p-6 border border-white/10">
-          <span class="font-serifEn italic text-champagne text-lg block mb-2">03 / 用餐與低消</span>
-          <p class="text-zinc-300 text-xs leading-relaxed font-light">尖峰時段用餐限 100 分鐘；每人低消一份肉品或套餐，另加 10% 服務費。</p>
-        </div>
-        <div class="bg-obsidian/70 p-6 border border-white/10">
-          <span class="font-serifEn italic text-champagne text-lg block mb-2">04 / 候位預選</span>
-          <p class="text-zinc-300 text-xs leading-relaxed font-light">候位時可先加入預選清單，入座後出示畫面即可優先備餐與開烤。</p>
-        </div>
+      <!-- Right: Reservation Form -->
+      <div class="lg:col-span-7 luxury-card p-8 sm:p-10">
+        <h3 class="font-serifTc text-2xl font-semibold text-white mb-6">線上預約訂位表單</h3>
+        <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs text-zinc-400 tracking-wider mb-2">貴賓姓名 *</label>
+              <input type="text" id="cust-name" required placeholder="請輸入您的姓名" class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 tracking-wider mb-2">聯絡電話 *</label>
+              <input type="tel" id="cust-phone" required placeholder="0912-345-678" class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-xs text-zinc-400 tracking-wider mb-2">用餐日期 *</label>
+              <input type="date" id="book-date" required class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 tracking-wider mb-2">用餐時段 *</label>
+              <select id="book-time" class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne">
+                <option>11:30</option>
+                <option>12:30</option>
+                <option>13:30</option>
+                <option>17:30</option>
+                <option selected>18:30</option>
+                <option>19:30</option>
+                <option>20:30</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 tracking-wider mb-2">用餐人數 *</label>
+              <input type="number" id="book-guests" min="1" max="30" value="4" required class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 tracking-wider mb-2">座位區域偏好</label>
+            <select id="book-area" class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne">
+              <option value="主用餐區（專人桌邊代烤）">主用餐區（專人桌邊代烤）</option>
+              <option value="靠窗夜景雅座">靠窗夜景雅座</option>
+              <option value="VIP 獨立包廂（6–16 位適用）">VIP 獨立包廂（6–16 位適用）</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 tracking-wider mb-2">特殊需求備註（選填）</label>
+            <input type="text" id="book-notes" placeholder="例如：慶生紀念日、需要兒童座椅、食物過敏提醒..." class="w-full bg-obsidian border border-champagne/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+          </div>
+
+          <label class="flex items-center gap-3 text-xs sm:text-sm text-zinc-300 cursor-pointer pt-1">
+            <input type="checkbox" id="attach-menu" checked class="accent-[#E2C275] w-4 h-4" />
+            <span>一併附上預選點餐清單（目前共 <span id="form-menu-count" class="text-champagne font-semibold">0</span> 項）</span>
+          </label>
+
+          <button type="submit" class="w-full py-4 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.25em] uppercase transition duration-300 mt-2">
+            確認送出訂位預約
+          </button>
+        </form>
       </div>
     </div>
   </section>
@@ -363,7 +419,7 @@
           <span class="font-kr text-champagne text-xs">불맛</span>
         </div>
         <p class="leading-loose font-light text-zinc-400">
-          頂級韓式炭火燒肉割烹。以備長炭火與職人侍肉工藝，詮釋當代韓食美學。全時段僅供現場候位。
+          頂級韓式炭火燒肉割烹。以備長炭火與職人侍肉工藝，詮釋當代韓食美學。
         </p>
       </div>
       <div>
@@ -372,16 +428,30 @@
         <p class="mt-1.5 text-zinc-400">11:30 – 23:30（最後點餐 22:00）</p>
       </div>
       <div>
-        <h4 class="text-champagne tracking-[0.2em] uppercase mb-3">Concierge</h4>
-        <p class="text-zinc-300">門市專線：(04) 2258-8888（無提供訂位）</p>
-        <p class="mt-1.5 text-zinc-400">service@seoulfirebbq.tw</p>
+        <h4 class="text-champagne tracking-[0.2em] uppercase mb-3">Concierge &amp; Booking</h4>
+        <p class="text-zinc-300">訂位專線：(04) 2258-8888</p>
+        <p class="mt-1.5 text-zinc-400">booking@seoulfirebbq.tw</p>
       </div>
     </div>
     <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[11px] text-zinc-600">
       <span>© 2026 SEOUL FIRE BBQ. ALL RIGHTS RESERVED.</span>
-      <span class="mt-2 sm:mt-0 tracking-widest">WALK-IN ONLY • FINE KOREAN DINING</span>
+      <span class="mt-2 sm:mt-0 tracking-widest">FINE KOREAN CHARCOAL DINING</span>
     </div>
   </footer>
+
+  <!-- BOOKING CONFIRMATION MODAL -->
+  <div id="booking-modal" onclick="closeBookingModal()" class="fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4 backdrop-blur-md">
+    <div onclick="event.stopPropagation()" class="bg-surface border border-champagne/45 max-w-md w-full p-8 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full border border-champagne text-champagne flex items-center justify-center text-xl mx-auto mb-4">✓</div>
+      <span class="font-serifEn italic text-champagne text-sm tracking-[0.2em]">Reservation Confirmed</span>
+      <h3 class="font-serifTc text-2xl font-semibold text-white mt-1 mb-2">訂位預約已完成</h3>
+      <p class="text-xs text-zinc-400 mb-5">訂位編號：<span id="booking-code" class="text-champagne font-mono font-semibold text-sm"></span></p>
+      <div id="booking-summary" class="bg-obsidian border border-white/10 p-4 text-left text-xs text-zinc-300 space-y-2 mb-6 leading-relaxed"></div>
+      <button onclick="closeBookingModal()" class="w-full py-3 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.22em] uppercase transition">
+        完成確認
+      </button>
+    </div>
+  </div>
 
   <!-- LIGHTBOX MODAL FOR GALLERY PHOTOS -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4 sm:p-8 backdrop-blur-md">
@@ -436,9 +506,9 @@
         <span>每位貴賓平均分攤：</span>
         <span id="per-person-price" class="font-medium">NT$0 / 位</span>
       </div>
-      <button onclick="clearCart()" class="w-full py-2.5 bg-transparent hover:bg-white/5 text-zinc-400 hover:text-white border border-white/15 text-[11px] tracking-[0.2em] uppercase transition">
-        清空預選清單
-      </button>
+      <a href="#booking" onclick="toggleDrawer()" class="block text-center w-full py-3 bg-champagne hover:bg-[#ebd18e] text-obsidian font-medium text-xs tracking-[0.2em] uppercase transition">
+        前往填寫訂位資料
+      </a>
     </div>
   </aside>
 
@@ -527,7 +597,6 @@
     ];
 
     const menuData = [
-      // 頂級和牛 / 牛肉 (4)
       {
         id: 1,
         name: "日本 A5 宮崎和牛霜降肋眼",
@@ -572,8 +641,6 @@
         desc: "精選牛舌中段厚切處理，炭火快烤後爽脆彈牙，搭配蔥鹽香氣倍增。",
         img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=85"
       },
-
-      // 熟成豚肉 (3)
       {
         id: 3,
         name: "14 日濕式熟成厚切豬五花",
@@ -607,8 +674,6 @@
         desc: "油花分布均勻如雪花，烤至邊緣微焦帶脆，口感爽脆彈牙不膩。",
         img: "https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=700&q=85"
       },
-
-      // 活體炭烤海鮮 (3)
       {
         id: 5,
         name: "炭烤北海道生食級干貝佐魚子醬",
@@ -642,8 +707,6 @@
         desc: "整顆鮮鮑魚以備長炭慢烤，刷上發酵奶油提香，肉質Q彈鮮美。",
         img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=85"
       },
-
-      // 主廚套餐 (2)
       {
         id: 7,
         name: "首爾極上四人海陸私廚盛宴",
@@ -666,8 +729,6 @@
         desc: "包含 A5 和牛霜降、厚切牛舌、14 日熟成豬五花與精緻主食，浪漫約會首選。",
         img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=85"
       },
-
-      // 韓式小菜 / 附餐 (6)
       {
         id: 8,
         name: "黑豚五花嫩豆腐陳年泡菜鍋",
@@ -734,8 +795,6 @@
         desc: "大量鮮甜青蔥、蝦仁與花枝煎至邊緣金黃酥脆，內餡軟嫩、蔥香撲鼻。",
         img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85"
       },
-
-      // 飲品與特調 (4)
       {
         id: 10,
         name: "濟州島青橘氣泡燒酒特調",
@@ -1009,16 +1068,11 @@
       renderCart();
     }
 
-    function clearCart() {
-      cart = [];
-      renderCart();
-    }
-
     function renderCart() {
       const container = document.getElementById('cart-items');
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById('cart-badge').innerText = totalItems;
-      document.getElementById('card-menu-count').innerText = totalItems;
+      document.getElementById('form-menu-count').innerText = totalItems;
 
       if (cart.length === 0) {
         container.innerHTML = `<p class="text-zinc-500 text-xs text-center py-12 tracking-wider">尚未選擇任何珍饌，請從菜單或侍肉師推薦中加入。</p>`;
@@ -1063,6 +1117,47 @@
       }
     }
 
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const guests = document.getElementById('book-guests').value;
+      const area = document.getElementById('book-area').value;
+      const notes = document.getElementById('book-notes').value.trim();
+      const attachMenu = document.getElementById('attach-menu').checked;
+
+      const randomCode = 'SF-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('booking-code').innerText = randomCode;
+
+      let notesHtml = notes ? `<p><strong class="text-white">特殊需求：</strong>${notes}</p>` : '';
+      let menuSummary = '';
+      if (attachMenu && cart.length > 0) {
+        const itemsText = cart.map(c => `${c.name} (×${c.qty})`).join('、');
+        menuSummary = `<p><strong class="text-champagne">預選餐點：</strong>${itemsText}</p>`;
+      }
+
+      document.getElementById('booking-summary').innerHTML = `
+        <p><strong class="text-white">貴賓姓名：</strong>${name}（${phone}）</p>
+        <p><strong class="text-white">預約時段：</strong>${date} ${time}</p>
+        <p><strong class="text-white">人數與區域：</strong>${guests} 位 — ${area}</p>
+        ${notesHtml}
+        ${menuSummary}
+      `;
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('book-date').valueAsDate = new Date();
     renderGallery();
     renderMenu();
     generateRecommendation();
