@@ -1,1 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEOUL FIRE BBQ (불맛) - 韓式炭火燒肉專賣店</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121212',
+            card: '#1E1E1E',
+            ember: '#E63946',
+            grill: '#F77F00',
+            gold: '#D4AF37',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Noto Sans TC', 'serif'],
+            sans: ['Noto Sans TC', 'sans-serif'],
+            kr: ['Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #121212; color: #F8F9FA; }
+    .glass-nav { background: rgba(18, 18, 18, 0.85); backdrop-filter: blur(12px); }
+    .card-hover { transition: transform 0.3s ease, border-color 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); border-color: #D4AF37; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-ember selection:text-white">
 
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="text-ember text-2xl">🔥</span>
+        <div>
+          <span class="font-display font-bold text-lg tracking-wider text-white">SEOUL FIRE</span>
+          <span class="font-kr text-xs text-gold ml-1">불맛</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#menu" class="hover:text-gold transition">精選菜單</a>
+        <a href="#ssam" class="hover:text-gold transition">生菜包肉指南</a>
+        <a href="#about" class="hover:text-gold transition">用餐環境</a>
+        <a href="#booking" class="hover:text-gold transition">線上訂位</a>
+      </div>
+
+      <button onclick="toggleDrawer()" class="relative flex items-center gap-2 bg-card hover:bg-white/10 border border-gold/40 px-4 py-2 rounded-full text-sm font-medium transition">
+        <span>🧾 預算試算</span>
+        <span id="cart-badge" class="bg-ember text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <header class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1920&q=80" alt="Korean BBQ" class="w-full h-full object-cover opacity-45" />
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+      <p class="font-kr text-gold tracking-[0.25em] text-sm md:text-base mb-3 uppercase">정통 한국 숯불구이 • 正統韓式炭火燒肉</p>
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6">
+        極致炭火燒肉 <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-ember via-grill to-gold">首爾道地風味</span>
+      </h1>
+      <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        嚴選頂級和牛與熟成 14 天厚切豬五花，搭配天然炭火炙烤與超過 10 款道地韓式小菜（Banchan）無限續加，重現首爾深夜食堂的迷人香氣。
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#booking" class="w-full sm:w-auto px-8 py-3.5 bg-ember hover:bg-red-600 text-white font-semibold rounded-full shadow-lg shadow-ember/30 transition">
+          立即線上訂位
+        </a>
+        <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-full border border-white/20 backdrop-blur transition">
+          瀏覽完整菜單
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE MENU -->
+  <section id="menu" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="text-gold text-xs font-bold uppercase tracking-widest">메뉴 • Menu</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">招牌燒肉與韓食菜單</h2>
+      <p class="text-gray-400 mt-2 text-sm">點擊「加入預算試算」，系統將自動計算總金額與每人均攤費用</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div id="category-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+      <button onclick="filterMenu('all')" class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-ember text-white transition" data-cat="all">全部餐點</button>
+      <button onclick="filterMenu('beef')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="beef">頂級牛肉</button>
+      <button onclick="filterMenu('pork')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="pork">精選豬肉</button>
+      <button onclick="filterMenu('combo')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="combo">超值套餐</button>
+      <button onclick="filterMenu('side')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="side">鍋物與主食</button>
+      <button onclick="filterMenu('drink')" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-card text-gray-300 hover:text-white border border-white/10 transition" data-cat="drink">韓式飲品</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- SSAM GUIDE (4 STEPS) -->
+  <section id="ssam" class="py-20 bg-card/50 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-gold text-xs font-bold uppercase tracking-widest">쌈 문화 • 飲食文化指南</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">道地韓式包肉（Ssam）四步驟</h2>
+        <p class="text-gray-400 mt-2 text-sm">掌握黃金比例層次，吃出宛如置身首爾的道地口感</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-card p-6 rounded-2xl border border-white/10">
+          <div class="w-10 h-10 rounded-full bg-ember/20 text-ember font-bold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-bold text-lg text-white mb-2">挑選新鮮生菜與芝麻葉</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">將鮮脆美生菜平放於掌心，疊上一片帶有獨特草本香氣的韓式芝麻葉（Kkaennip）作為基底。</p>
+        </div>
+        <div class="bg-card p-6 rounded-2xl border border-white/10">
+          <div class="w-10 h-10 rounded-full bg-grill/20 text-grill font-bold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-bold text-lg text-white mb-2">放上烤肉、蒜片與泡菜</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">夾取滋滋作響、肉汁飽滿的烤肉，搭配烤至金黃微甜的蒜片與酸香開胃的陳年泡菜。</p>
+        </div>
+        <div class="bg-card p-6 rounded-2xl border border-white/10">
+          <div class="w-10 h-10 rounded-full bg-gold/20 text-gold font-bold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-bold text-lg text-white mb-2">抹上靈魂包肉醬 Ssamjang</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">適量點綴融合豆瓣醬與辣醬的 Ssamjang 包肉醬，或沾取香麻油鹽，平衡油脂並提升層次。</p>
+        </div>
+        <div class="bg-card p-6 rounded-2xl border border-white/10">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center mb-4">04</div>
+          <h3 class="font-bold text-lg text-white mb-2">整口包起一次享受</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">將蔬菜緊緊捲起後一口送入嘴中，讓炭香、肉汁、醬香與爽脆蔬菜在口中完美交融。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACE & BOOKING SECTION -->
+  <section id="booking" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Info / Space -->
+      <div id="about">
+        <span class="text-gold text-xs font-bold uppercase tracking-widest">공간 및 예약 • 用餐環境與訂位</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">質感沉穩氛圍，高效下吸式排煙系統</h2>
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+          靈感源自首爾江南高質感燒肉店，全館配置高效下吸式抽風設備，讓您盡情享受大口吃肉的快感，聚餐結束後依然清爽無油煙味。
+        </p>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="BBQ Grill" class="rounded-xl h-44 w-full object-cover border border-white/10" />
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant Interior" class="rounded-xl h-44 w-full object-cover border border-white/10" />
+        </div>
+        <div class="flex items-center gap-6 text-sm text-gray-300">
+          <div><strong class="text-gold block text-lg">10+</strong> 款韓式小菜續加</div>
+          <div class="h-8 w-px bg-white/10"></div>
+          <div><strong class="text-gold block text-lg">100%</strong> 天然備長炭火</div>
+          <div class="h-8 w-px bg-white/10"></div>
+          <div><strong class="text-gold block text-lg">VIP</strong> 獨立包廂 6–16 人</div>
+        </div>
+      </div>
+
+      <!-- Reservation Form -->
+      <div class="bg-card p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl">
+        <h3 class="font-display text-2xl font-bold text-white mb-6">線上預約訂位</h3>
+        <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">貴賓姓名 *</label>
+              <input type="text" id="cust-name" required placeholder="林小明" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">聯絡電話 *</label>
+              <input type="tel" id="cust-phone" required placeholder="0912-345-678" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">用餐日期 *</label>
+              <input type="date" id="book-date" required class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">用餐時段 *</label>
+              <select id="book-time" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                <option>11:30</option>
+                <option>12:30</option>
+                <option>18:00</option>
+                <option selected>19:00</option>
+                <option>20:00</option>
+                <option>21:00</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">用餐人數 *</label>
+              <input type="number" id="book-guests" min="1" max="30" value="4" required class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">座位區域偏好</label>
+            <select id="book-area" class="w-full bg-charcoal border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+              <option value="主用餐區（標準烤爐座位）">主用餐區（標準烤爐座位）</option>
+              <option value="靠窗景觀座位">靠窗景觀座位</option>
+              <option value="VIP 獨立包廂（6 人以上適用）">VIP 獨立包廂（6 人以上適用）</option>
+            </select>
+          </div>
+
+          <label class="flex items-center gap-2.5 text-sm text-gray-300 cursor-pointer pt-1">
+            <input type="checkbox" id="attach-menu" checked class="accent-ember w-4 h-4" />
+            <span>一併附上預算試算清單中的餐點（目前共 <span id="form-menu-count" class="text-gold font-semibold">0</span> 項）</span>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-ember to-grill hover:opacity-95 text-white font-bold rounded-lg shadow-lg transition mt-2">
+            確認送出訂位
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-white/10 py-12 text-sm text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-white font-display font-bold text-lg mb-3">
+          <span>🔥 SEOUL FIRE BBQ</span>
+          <span class="font-kr text-gold text-xs">불맛</span>
+        </div>
+        <p class="leading-relaxed">專注呈現正統韓式炭火燒肉魅力，每日新鮮備料與用心款待每一位饕客。</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">門市地址與營業時間</h4>
+        <p>📍 臺中市西屯區文心路二段 168 號</p>
+        <p class="mt-1">⏰ 11:30 – 23:00（全年無休）</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">聯繫我們</h4>
+        <p>📞 訂位專線：(04) 2258-8888</p>
+        <p class="mt-1">✉️ booking@seoulfirebbq.tw</p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-gray-600 mt-10">
+      © 2026 SEOUL FIRE BBQ. 版權所有。
+    </div>
+  </footer>
+
+  <!-- MEAL ESTIMATOR DRAWER -->
+  <div id="drawer-overlay" onclick="toggleDrawer()" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm"></div>
+  <aside id="estimator-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-card border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">聚餐預算試算</h3>
+        <p class="text-xs text-gray-400">自動試算含稅總額與每人均攤金額</p>
+      </div>
+      <button onclick="toggleDrawer()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <p class="text-gray-500 text-sm text-center py-10">尚未選擇任何餐點，快從菜單中加入喜歡的料理吧！</p>
+    </div>
+
+    <div class="p-5 bg-charcoal border-t border-white/10 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-gray-300">均攤人數：</span>
+        <input type="number" id="split-people" min="1" max="50" value="4" oninput="renderCart()" class="w-20 bg-card border border-white/20 rounded px-2.5 py-1 text-right text-white font-semibold" />
+      </div>
+      <div class="flex justify-between text-xs text-gray-400">
+        <span>餐點小計：</span>
+        <span id="subtotal-price">NT$0</span>
+      </div>
+      <div class="flex justify-between text-xs text-gray-400">
+        <span>服務費與稅額 (10%)：</span>
+        <span id="vat-price">NT$0</span>
+      </div>
+      <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-white/10">
+        <span>預估總金額：</span>
+        <span id="total-price" class="text-gold">NT$0</span>
+      </div>
+      <div class="flex justify-between text-sm font-semibold text-grill bg-grill/10 px-3 py-2 rounded-lg">
+        <span>每人平均分攤：</span>
+        <span id="per-person-price">NT$0 / 人</span>
+      </div>
+      <a href="#booking" onclick="toggleDrawer()" class="block text-center w-full py-3 bg-ember hover:bg-red-600 text-white font-semibold rounded-lg text-sm transition">
+        帶著這份清單去訂位
+      </a>
+    </div>
+  </aside>
+
+  <!-- BOOKING CONFIRMATION MODAL -->
+  <div id="booking-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-card border border-gold/40 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">✓</div>
+      <h3 class="font-display text-2xl font-bold text-white mb-1">訂位預約成功！</h3>
+      <p class="text-xs text-gold font-mono mb-4">訂位編號：<span id="booking-code" class="font-bold text-sm"></span></p>
+      <div id="booking-summary" class="bg-charcoal rounded-xl p-4 text-left text-xs text-gray-300 space-y-1.5 mb-5 border border-white/10"></div>
+      <button onclick="closeModal()" class="w-full py-2.5 bg-gold text-charcoal font-bold rounded-lg hover:opacity-90 transition">完成</button>
+    </div>
+  </div>
+
+  <script>
+    const menuData = [
+      {
+        id: 1,
+        name: "極上安格斯牛小排",
+        kr: "미국산 갈비살",
+        category: "beef",
+        price: 680,
+        desc: "油花分布細緻均勻，炭火炙烤後肉質軟嫩多汁、香氣迷人。",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "宮廷水梨醬醃牛排",
+        kr: "왕갈비 양념구이",
+        category: "beef",
+        price: 760,
+        desc: "嚴選帶骨牛排以韓式水梨與蘋果特調醬汁醃漬 24 小時，清甜不膩。",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "14 日熟成厚切豬五花",
+        kr: "숙성 삼겹살",
+        category: "pork",
+        price: 420,
+        desc: "低溫熟成 14 天鎖住肉汁，烤至外皮微酥焦香，咬下彈牙不膩口。",
+        img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "韓式辣醬梅花豬",
+        kr: "고추장 목살구이",
+        category: "pork",
+        price: 450,
+        desc: "紮實帶彈性的豬梅花裹上濃郁發酵辣醬，香辣帶勁、十分下飯。",
+        img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "首爾招牌四人豪華套餐",
+        kr: "서울 시그니처 세트",
+        category: "combo",
+        price: 2280,
+        desc: "包含安格斯牛小排、熟成豬五花、宮廷醬醃牛排、豬肉泡菜鍋與韓式蒸蛋。",
+        img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "浪漫雙人精選烤肉組",
+        kr: "커플 세트",
+        category: "combo",
+        price: 1180,
+        desc: "包含牛五花、辣醬梅花豬、石鍋拌飯一份與兩杯冰涼韓式蜜桃茶。",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "五花肉嫩豆腐泡菜鍋",
+        kr: "돼지고기 김치찌개",
+        category: "side",
+        price: 280,
+        desc: "以酸香熟成泡菜搭配滑嫩豆腐與五花肉慢火燉煮，暖胃又開胃。",
+        img: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "傳統熱石鍋拌飯",
+        kr: "돌솥 비빔밥",
+        category: "side",
+        price: 260,
+        desc: "滾燙石鍋鋪上香Q米飯、六種時蔬、牛肉末、半熟蛋與特製韓式辣醬。",
+        img: "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 9,
+        name: "水蜜桃 / 青葡萄風味燒酒",
+        kr: "과일 소주",
+        category: "drink",
+        price: 190,
+        desc: "冰鎮透心的韓式水果燒酒，果香清甜順口，是烤肉聚餐的經典搭配。",
+        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let cart = [];
+
+    function formatTWD(amount) {
+      return 'NT$' + amount.toLocaleString('zh-TW');
+    }
+
+    function renderMenu(category = 'all') {
+      const grid = document.getElementById('menu-grid');
+      const filtered = category === 'all' ? menuData : menuData.filter(item => item.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-card rounded-2xl overflow-hidden border border-white/10 card-hover flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 right-3 bg-charcoal/85 backdrop-blur px-3 py-1 rounded-full text-gold font-bold text-sm border border-gold/30">
+              ${formatTWD(item.price)}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="font-kr text-xs text-grill mb-1">${item.kr}</p>
+              <h3 class="font-bold text-lg text-white mb-2">${item.name}</h3>
+              <p class="text-gray-400 text-xs leading-relaxed mb-4">${item.desc}</p>
+            </div>
+            <button onclick="addToCart(${item.id})" class="w-full py-2.5 bg-white/5 hover:bg-ember text-white border border-white/15 hover:border-ember rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+              <span>+ 加入預算試算</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-ember', 'text-white');
+          btn.classList.remove('bg-card', 'text-gray-300');
+        } else {
+          btn.classList.remove('bg-ember', 'text-white');
+          btn.classList.add('bg-card', 'text-gray-300');
+        }
+      });
+      renderMenu(cat);
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = menuData.find(m => m.id === id);
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      const badge = document.getElementById('cart-badge');
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 200);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').innerText = totalItems;
+      document.getElementById('form-menu-count').innerText = totalItems;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-gray-500 text-sm text-center py-10">尚未選擇任何餐點，快從菜單中加入喜歡的料理吧！</p>`;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-charcoal p-3 rounded-xl border border-white/10">
+            <div class="flex-1">
+              <h4 class="text-sm font-semibold text-white">${item.name}</h4>
+              <p class="text-xs text-gold">${formatTWD(item.price * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-card hover:bg-white/10 text-white font-bold">-</button>
+              <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-card hover:bg-white/10 text-white font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const vat = Math.round(subtotal * 0.10);
+      const total = subtotal + vat;
+      const people = Math.max(1, parseInt(document.getElementById('split-people').value) || 1);
+      const perPerson = Math.round(total / people);
+
+      document.getElementById('subtotal-price').innerText = formatTWD(subtotal);
+      document.getElementById('vat-price').innerText = formatTWD(vat);
+      document.getElementById('total-price').innerText = formatTWD(total);
+      document.getElementById('per-person-price').innerText = formatTWD(perPerson) + ' / 人';
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById('estimator-drawer');
+      const overlay = document.getElementById('drawer-overlay');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value;
+      const phone = document.getElementById('cust-phone').value;
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const guests = document.getElementById('book-guests').value;
+      const area = document.getElementById('book-area').value;
+      const attachMenu = document.getElementById('attach-menu').checked;
+
+      const randomCode = 'SF-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('booking-code').innerText = randomCode;
+
+      let menuSummary = '';
+      if (attachMenu && cart.length > 0) {
+        const itemsText = cart.map(c => `${c.name} (x${c.qty})`).join('、');
+        menuSummary = `<p><strong class="text-gold">預選餐點：</strong>${itemsText}</p>`;
+      }
+
+      document.getElementById('booking-summary').innerHTML = `
+        <p><strong class="text-white">貴賓姓名：</strong>${name}（${phone}）</p>
+        <p><strong class="text-white">預約時段：</strong>${date} ${time}</p>
+        <p><strong class="text-white">人數與區域：</strong>${guests} 位 — ${area}</p>
+        ${menuSummary}
+      `;
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('book-date').valueAsDate = new Date();
+    renderMenu();
+  </script>
+</body>
+</html>
